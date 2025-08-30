@@ -1,0 +1,76 @@
+-- KEYBINDS
+vim.g.mapleader = " "
+--vim.keymap.set("n", "<leader>cd", vim.cmd.Ex)
+
+vim.keymap.set("v", "J", ":m '>+1<CR>gv=gv") -- Alt Up/Down in vscode
+vim.keymap.set("v", "K", ":m '<-2<CR>gv=gv")
+
+vim.keymap.set("n", "J", "mzJ`z") -- Remap joining lines
+vim.keymap.set("n", "<A-d>", "<C-d>zz") -- Keep cursor in place while moving up/down page
+vim.keymap.set("n", "<C-u>", "<C-u>zz")
+vim.keymap.set("n", "n", "nzzzv") -- center screen when looping search results
+vim.keymap.set("n", "N", "Nzzzv")
+
+-- paste and don't replace clipboard over deleted text
+vim.keymap.set("x", "<leader>p", [["_dP]])
+vim.keymap.set({ "n", "v" }, "<leader>d", [["_d]])
+
+-- sometimes in insert mode, control-c doesn't exactly work like escape
+vim.keymap.set("i", "<C-c>", "<Esc>")
+
+vim.keymap.set("n", "<C-k>", "<cmd>cnext<CR>zz")
+vim.keymap.set("n", "<C-j>", "<cmd>cprev<CR>zz")
+
+-- What the heck is Ex mode?
+vim.keymap.set("n", "Q", "<nop>")
+
+vim.keymap.set("n", "<leader>k", "<cmd>lnext<CR>zz")
+vim.keymap.set("n", "<leader>j", "<cmd>lprev<CR>zz")
+
+-- getting Alex off my back :)
+vim.keymap.set("n", "<leader>dg", "<cmd>DogeGenerate<cr>")
+
+-- lint / format php files for LC
+vim.keymap.set("n", "<leader>cc", "<cmd>!php-cs-fixer fix % --using-cache=no<cr>")
+
+-- Replace all instances of whatever is under cursor (on line)
+vim.keymap.set("n", "<leader>s", [[:s/\<<C-r><C-w>\>//gI<Left><Left><Left>]])
+
+-- make file executable
+vim.keymap.set("n", "<leader>x", "<cmd>!chmod +x %<CR>", { silent = true })
+
+-- yank into clipboard even if on ssh
+vim.keymap.set("n", "<leader>y", "<Plug>OSCYankOperator")
+vim.keymap.set("v", "<leader>y", "<Plug>OSCYankVisual")
+
+-- reload without exiting vim
+vim.keymap.set("n", "<leader>rl", function()
+	for name, _ in pairs(package.loaded) do
+		if name:match("^user_config_prefix") then -- Replace with your module prefix
+			package.loaded[name] = nil
+		end
+	end
+	dofile(vim.env.MYVIMRC)
+end, { desc = "Reload full config" })
+
+vim.keymap.set("n", "<leader>u", vim.cmd.UndotreeToggle)
+
+-- source file
+vim.keymap.set("n", "<leader><leader>", function()
+	vim.cmd("so")
+end)
+
+-- Map Ctrl+S in normal mode to save and quit
+vim.keymap.set("n", "<C-s>", ":w<CR>", { desc = "Save and quit" })
+
+-- Map Ctrl+S in insert mode to save and quit (exits insert mode first)
+vim.keymap.set("i", "<C-s>", "<Esc>:w<CR>", { desc = "Save and quit" })
+
+-- Copy the contents of a whole file using ctrl+c
+vim.keymap.set("n", "<C-c>", ":%y+<CR>", { desc = "Copy whole file" })
+
+-- delete contents of a whole file using ctrl+d
+vim.keymap.set("n", "<C-d>", ":%d<CR>", { desc = "Delete whole file" })
+
+--lsp restart
+vim.keymap.set("n", "<leader>rl", "<cmd>LspRestart<CR>", { desc = "Restart LSP" })

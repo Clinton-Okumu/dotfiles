@@ -1,0 +1,149 @@
+
+# ========================
+# Prompt
+# ========================
+eval "$(starship init zsh)"
+
+# ========================
+# History settings
+# ========================
+HISTFILE=~/.history
+HISTSIZE=10000
+SAVEHIST=50000
+setopt inc_append_history
+
+# ========================
+# Zsh completion system
+# ========================
+autoload -Uz compinit
+compinit
+# Fix insecure directory warnings if they appear
+# compaudit | xargs chmod g-w,o-w
+
+# ========================
+# PATH setup
+# ========================
+export GOPATH=$HOME/go
+export GOBIN=$GOPATH/bin
+export PATH=$PATH:/usr/local/go/bin:$GOBIN
+export PATH="$HOME/.local/bin:$HOME/.cargo/bin:$PATH:/home/clint_okumu/.opencode/bin"
+
+# ========================
+# Editor
+# ========================
+export EDITOR="nvim"
+export SUDO_EDITOR="$EDITOR"
+
+# ========================
+# fzf
+# ========================
+if [ -f ~/.fzf.zsh ]; then
+    source ~/.fzf.zsh
+fi
+
+# ========================
+# zoxide
+# ========================
+if command -v zoxide >/dev/null 2>&1; then
+    eval "$(zoxide init zsh)"
+fi
+
+# ========================
+# nvm (Node version manager)
+# ========================
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
+
+# ========================
+# Thefuck
+# ========================
+if command -v thefuck >/dev/null 2>&1; then
+    eval $(thefuck --alias)
+fi
+
+# ========================
+# Atuin
+# ========================
+if [ -f "$HOME/.atuin/bin/env" ]; then
+    . "$HOME/.atuin/bin/env"
+    eval "$(atuin init zsh)"
+fi
+
+# ========================
+# Google Cloud SDK
+# ========================
+if [ -f "$HOME/google-cloud-sdk/path.zsh.inc" ]; then
+    . "$HOME/google-cloud-sdk/path.zsh.inc"
+fi
+if [ -f "$HOME/google-cloud-sdk/completion.zsh.inc" ]; then
+    . "$HOME/google-cloud-sdk/completion.zsh.inc"
+fi
+
+# ========================
+# Aliases
+# ========================
+alias ls="eza -l --icons --group-directories-first"
+alias ll="eza -alh"
+alias tree="eza --tree"
+alias cat="bat"
+alias vim="nvim"
+alias c="clear"
+
+# ========================
+# TMUX helper
+# ========================
+new_tmux () {
+    local session_dir session_name notification
+    session_dir=$(zoxide query --list | fzf)
+    session_name=$(basename "$session_dir")
+
+    if tmux has-session -t "$session_name" 2>/dev/null; then
+        if [ -n "$TMUX" ]; then
+            tmux switch-client -t "$session_name"
+        else
+            tmux attach -t "$session_name"
+        fi
+        notification="tmux attached to $session_name"
+    else
+        if [ -n "$TMUX" ]; then
+            tmux new-session -d -c "$session_dir" -s "$session_name" && tmux switch-client -t "$session_name"
+            notification="new tmux session INSIDE TMUX: $session_name"
+        else
+            tmux new-session -c "$session_dir" -s "$session_name"
+            notification="new tmux session: $session_name"
+        fi
+    fi
+
+    if [ -n "$notification" ]; then
+        notify-send "$notification"
+    fi
+}
+alias tm=new_tmux
+
+# ========================
+# Yazi helper
+# ========================
+y() {
+    local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
+    yazi "$@" --cwd-file="$tmp"
+    if cwd="$(cat -- "$tmp")" && [ -n "$cwd" ] && [ "$cwd" != "$PWD" ]; then
+        builtin cd -- "$cwd"
+    fi
+    rm -f -- "$tmp"
+}
+
+# ========================
+# Misc
+# ========================
+export TERM=xterm-256color
+export PGHOST="/var/run/postgresql"
+export GEMINI_API_KEY="AIzaSyAkXyOehkkd_gJDt8fBS9DZLQJ1zWt9a_8"
+export PATH=$PATH:/home/clint_okumu/.opencode/bin
+
+# Zsh autosuggestions
+source ~/.zsh/zsh-autosuggestions/zsh-autosuggestions.zsh
+
+# Optional: change suggestion color
+ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=8'
+
