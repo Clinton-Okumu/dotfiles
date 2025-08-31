@@ -1,127 +1,99 @@
+/* ── Catppuccin Mocha Transparent ───────────────────────── */
 @import "mocha.css";
 
 * {
-    font-family: "MesloLGS Nerd Font Mono Bold";
-    font-size: 16px;
-    min-height: 0;
-    font-weight: bold;
+  font-family: "JetBrainsMono Nerd Font", monospace;
+  font-size: 14px;
+  font-weight: bold;
+  min-height: 0;
+  border: none;
 }
 
+/* Transparent bar */
 window#waybar {
-    background: transparent;
-    background-color: @crust;
-    color: @overlay0;
-    transition-property: background-color;
-    transition-duration: 0.1s;
-    border-bottom: 1px solid @overlay1;
+  background: transparent;
+  color: @text;
+  border-bottom: 1px solid @surface1;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
 }
 
-#window {
-    margin: 8px;
-    padding-left: 8;
-    padding-right: 8;
-}
-
-button {
-    box-shadow: inset 0 -3px transparent;
-    border: none;
-    border-radius: 0;
-}
-
-button:hover {
-    background: inherit;
-    color: @mauve;
-    border-top: 2px solid @mauve;
-}
-
+/* Workspaces */
 #workspaces button {
-    padding: 0 4px;
-}
-
-#workspaces button.focused {
-    background-color: rgba(0, 0, 0, 0.3);
-    color: @rosewater;
-    border-top: 2px solid @rosewater;
+  padding: 0 6px;
+  margin: 2px 4px;
+  border-radius: 6px;
+  color: @overlay0;
+  background: transparent;
+  transition: all 0.2s ease;
 }
 
 #workspaces button.active {
-    background-color: rgba(0, 0, 0, 0.3);
-    color: @mauve;
-    border-top: 2px solid @mauve;
+  background: @surface0;
+  color: @blue;
+  border: 1px solid @blue;
+}
+
+#workspaces button.focused {
+  background: @surface0;
+  color: @mauve;
+  border: 1px solid @mauve;
 }
 
 #workspaces button.urgent {
-    background-color: #eb4d4b;
+  background: @red;
+  color: @crust;
 }
 
+/* Modules */
 #pulseaudio,
 #clock,
 #battery,
-#cpu,
-#memory,
-#disk,
-#temperature,
-#backlight,
-#wireplumber,
-#tray,
 #network,
-#mode,
-#scratchpad {
-    margin-top: 2px;
-    margin-bottom: 2px;
-    margin-left: 4px;
-    margin-right: 4px;
-    padding-left: 4px;
-    padding-right: 4px;
+#bluetooth,
+#tray {
+  margin: 2px 6px;
+  padding: 2px 6px;
+  border-radius: 8px;
+  background: rgba(30, 30, 46, 0.6); /* semi-transparent */
+  transition: all 0.2s ease;
 }
 
+/* Clock */
 #clock {
-    color: @maroon;
-    border-bottom: 2px solid @maroon;
+  color: @maroon;
+  border: 1px solid @maroon;
 }
 
-#clock.date {
-    color: @mauve;
-    border-bottom: 2px solid @mauve;
-}
-
+/* Volume */
 #pulseaudio {
-    color: @blue;
-    border-bottom: 2px solid @blue;
+  color: @blue;
+  border: 1px solid @blue;
 }
 
+/* Network */
 #network {
-    color: @yellow;
-    border-bottom: 2px solid @yellow;
+  color: @yellow;
+  border: 1px solid @yellow;
 }
 
-#idle_inhibitor {
-    margin-right: 12px;
-    color: #7cb342;
+/* Bluetooth */
+#bluetooth {
+  color: @teal;
+  border: 1px solid @teal;
 }
 
-#idle_inhibitor.activated {
-    color: @red;
-}
-
+/* Battery */
 #battery {
-    color: @green;
-    border-bottom: 2px solid @green;
+  color: @green;
+  border: 1px solid @green;
 }
-
-/* If workspaces is the leftmost module, omit left margin */
-.modules-left>widget:first-child>#workspaces {
-    margin-left: 0;
+#battery.warning {
+  color: @peach;
+  border-color: @peach;
 }
-
-/* If workspaces is the rightmost module, omit right margin */
-.modules-right>widget:last-child>#workspaces {
-    margin-right: 0;
-}
-
-#custom-vpn {
-    color: @lavender;
-    border-radius: 15px;
-    padding-left: 6px;
-    padding-right: 6px;
+#battery.critical {
+  color: @red;
+  border-color: @red;
 }

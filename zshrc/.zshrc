@@ -83,12 +83,20 @@ fi
 # ========================
 # Aliases
 # ========================
-alias ls="eza -l --icons --group-directories-first"
+alias ls="eza -la --icons --group-directories-first"
 alias ll="eza -alh"
 alias tree="eza --tree"
 alias cat="bat"
 alias vim="nvim"
 alias c="clear"
+
+# ========================
+# zoxide
+# ========================
+if command -v zoxide >/dev/null 2>&1; then
+    eval "$(zoxide init zsh)"
+    alias cd="z"
+fi
 
 # ========================
 # TMUX helper
@@ -147,3 +155,4 @@ source ~/.zsh/zsh-autosuggestions/zsh-autosuggestions.zsh
 # Optional: change suggestion color
 ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=8'
 
+export PATH="$HOME/bin:$PATH"
