@@ -156,3 +156,8 @@ source ~/.zsh/zsh-autosuggestions/zsh-autosuggestions.zsh
 ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=8'
 
 export PATH="$HOME/bin:$PATH"
+
+# binding
+bindkey '^P' up-history
+bindkey '^N' down-history
+
