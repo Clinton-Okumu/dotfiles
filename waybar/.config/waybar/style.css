@@ -17,14 +17,18 @@ window#waybar {
   transition:
     background-color 0.2s ease,
     color 0.2s ease;
+  /* Blur cannot be applied from Waybar CSS.
+     If you want blur, add this in Hyprland config:
+       layerrule = blur, waybar
+  */
 }
 
-/* Workspaces */
+/* ── Workspaces ───────────────────────── */
 #workspaces button {
-  padding: 0 6px;
+  padding: 4px 10px;
   margin: 2px 4px;
-  border-radius: 6px;
-  color: @overlay0;
+  border-radius: 12px;
+  color: @subtext0;
   background: transparent;
   transition: all 0.2s ease;
 }
@@ -33,12 +37,14 @@ window#waybar {
   background: @surface0;
   color: @blue;
   border: 1px solid @blue;
+  box-shadow: 0 0 4px @blue;
 }
 
 #workspaces button.focused {
   background: @surface0;
   color: @mauve;
   border: 1px solid @mauve;
+  box-shadow: 0 0 4px @mauve;
 }
 
 #workspaces button.urgent {
@@ -46,7 +52,7 @@ window#waybar {
   color: @crust;
 }
 
-/* Modules */
+/* ── Modules ───────────────────────── */
 #pulseaudio,
 #clock,
 #battery,
@@ -54,41 +60,50 @@ window#waybar {
 #bluetooth,
 #tray {
   margin: 2px 6px;
-  padding: 2px 6px;
-  border-radius: 8px;
-  background: rgba(30, 30, 46, 0.6); /* semi-transparent */
+  padding: 4px 10px;
+  border-radius: 10px;
+  background: rgba(49, 50, 68, 0.6); /* @surface0 with transparency */
+  color: @subtext1;
+  border: 1px solid transparent;
   transition: all 0.2s ease;
 }
 
+#pulseaudio:hover,
+#clock:hover,
+#battery:hover,
+#network:hover,
+#bluetooth:hover,
+#tray:hover {
+  background: rgba(69, 71, 90, 0.8); /* @surface1 */
+  color: @text;
+  border-color: @overlay1;
+}
+
+/* ── States ───────────────────────── */
 /* Clock */
 #clock {
-  color: @maroon;
-  border: 1px solid @maroon;
+  color: @lavender;
 }
 
-/* Volume */
-#pulseaudio {
-  color: @blue;
-  border: 1px solid @blue;
+/* Volume muted */
+#pulseaudio.muted {
+  color: @red;
+  border-color: @red;
 }
 
-/* Network */
-#network {
-  color: @yellow;
-  border: 1px solid @yellow;
+/* Network disconnected */
+#network.disconnected {
+  color: @red;
+  border-color: @red;
 }
 
-/* Bluetooth */
-#bluetooth {
+/* Bluetooth connected */
+#bluetooth.connected {
   color: @teal;
-  border: 1px solid @teal;
+  border-color: @teal;
 }
 
 /* Battery */
-#battery {
-  color: @green;
-  border: 1px solid @green;
-}
 #battery.warning {
   color: @peach;
   border-color: @peach;

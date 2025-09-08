@@ -7,7 +7,7 @@
 
   // 🕒 Clock
   "clock": {
-    "format": "<span foreground='#f5c2e7'>  </span>{:%a %d %H:%M}",
+    "format": "<span foreground='#b4befe'></span> {:%a %d %H:%M}",
     "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>"
   },
 
@@ -17,22 +17,22 @@
       "warning": 30,
       "critical": 15
     },
-    "format": "<span size='13000' foreground='#a6e3a1'>{icon}</span> {capacity}%",
-    "format-warning": "<span size='13000' foreground='#f9e2af'>{icon}</span> {capacity}%",
-    "format-critical": "<span size='13000' foreground='#f38ba8'>{icon}</span> {capacity}%",
-    "format-charging": "<span size='13000' foreground='#a6e3a1'></span> {capacity}%",
-    "format-plugged": "<span size='13000' foreground='#a6e3a1'></span> {capacity}%",
-    "format-full": "<span size='13000' foreground='#a6e3a1'></span> {capacity}%",
+    "format": "{icon} {capacity}%",
+    "format-warning": "{icon} {capacity}%",
+    "format-critical": "{icon} {capacity}%",
+    "format-charging": " {capacity}%",
+    "format-plugged": " {capacity}%",
+    "format-full": " {capacity}%",
     "format-icons": ["", "", "", "", ""],
     "tooltip-format": "{time}"
   },
 
   // 🌐 Network (WiFi + Ethernet)
   "network": {
-    "format-wifi": "<span size='13000' foreground='#89b4fa'></span> {essid} ({signalStrength}%)",
-    "format-ethernet": "<span size='13000' foreground='#89dceb'>󰤭</span> {ifname}",
+    "format-wifi": " {essid} ({signalStrength}%)",
+    "format-ethernet": "󰤭 {ifname}",
     "format-linked": "{ifname} (No IP) ",
-    "format-disconnected": "<span size='13000' foreground='#f38ba8'></span> Disconnected",
+    "format-disconnected": " Disconnected",
     "tooltip-format-wifi": "SSID: {essid}\nSignal: {signalStrength}%\nIP: {ipaddr}",
     "tooltip-format-ethernet": "{ifname}\nIP: {ipaddr}"
   },
