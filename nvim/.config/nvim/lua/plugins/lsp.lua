@@ -43,6 +43,46 @@ return {
 	{
 		"neovim/nvim-lspconfig",
 		config = function()
+			-- Enhanced diagnostic display function
+			local function show_diagnostics()
+				local bufnr = vim.api.nvim_get_current_buf()
+				local line = vim.api.nvim_win_get_cursor(0)[1] - 1
+				local col = vim.api.nvim_win_get_cursor(0)[2]
+
+				-- Get diagnostics at cursor position
+				local diagnostics = vim.diagnostic.get(bufnr, { lnum = line })
+
+				if #diagnostics > 0 then
+					-- Show diagnostics at cursor
+					vim.diagnostic.open_float(bufnr, {
+						scope = "cursor",
+						focus = false,
+						border = "rounded",
+					})
+				else
+					-- No diagnostics at cursor, check entire buffer
+					local all_diagnostics = vim.diagnostic.get(bufnr)
+					if #all_diagnostics > 0 then
+						-- Show all buffer diagnostics
+						vim.diagnostic.open_float(bufnr, {
+							scope = "buffer",
+							focus = false,
+							border = "rounded",
+						})
+					else
+						-- No diagnostics at all, show notification
+						if pcall(require, "notify") then
+							require("notify")("No diagnostics found", "info", {
+								title = "LSP Diagnostics",
+								timeout = 2000,
+							})
+						else
+							vim.notify("No diagnostics found", vim.log.levels.INFO)
+						end
+					end
+				end
+			end
+
 			-- Common on_attach function
 			local on_attach = function(client, bufnr)
 				local opts = { noremap = true, silent = true, buffer = bufnr }
@@ -58,7 +98,7 @@ return {
 				vim.keymap.set("n", "go", vim.lsp.buf.type_definition, opts)
 				vim.keymap.set("n", "gr", vim.lsp.buf.references, opts)
 				vim.keymap.set("n", "gs", vim.lsp.buf.signature_help, opts)
-				vim.keymap.set("n", "gl", vim.diagnostic.open_float, opts)
+				vim.keymap.set("n", "gl", show_diagnostics, opts)
 				vim.keymap.set("n", "<F2>", vim.lsp.buf.rename, opts)
 				vim.keymap.set({"n", "x"}, "<F3>", function() vim.lsp.buf.format({ async = true }) end, opts)
 				vim.keymap.set("n", "<F4>", vim.lsp.buf.code_action, opts)
