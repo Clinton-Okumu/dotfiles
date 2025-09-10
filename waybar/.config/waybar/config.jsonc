@@ -1,4 +1,3 @@
-
 {
   "position": "top",
   "modules-left": ["hyprland/workspaces"],
@@ -8,7 +7,8 @@
   // 🕒 Clock
   "clock": {
     "format": "<span foreground='#b4befe'></span> {:%a %d %H:%M}",
-    "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>"
+    "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
+    "on-click": "gnome-calendar"
   },
 
   // 🔋 Battery
@@ -24,17 +24,19 @@
     "format-plugged": " {capacity}%",
     "format-full": " {capacity}%",
     "format-icons": ["", "", "", "", ""],
-    "tooltip-format": "{time}"
+    "tooltip-format": "{time}",
+    "on-click": "gnome-power-statistics"
   },
 
-  // 🌐 Network (WiFi + Ethernet)
+  // 🌐 Network
   "network": {
     "format-wifi": " {essid} ({signalStrength}%)",
     "format-ethernet": "󰤭 {ifname}",
     "format-linked": "{ifname} (No IP) ",
     "format-disconnected": " Disconnected",
     "tooltip-format-wifi": "SSID: {essid}\nSignal: {signalStrength}%\nIP: {ipaddr}",
-    "tooltip-format-ethernet": "{ifname}\nIP: {ipaddr}"
+    "tooltip-format-ethernet": "{ifname}\nIP: {ipaddr}",
+    "on-click": "nm-connection-editor"
   },
 
   // 🎧 Audio
