@@ -87,13 +87,22 @@ return {
             local on_attach = function(client, bufnr)
                 local opts = { noremap = true, silent = true, buffer = bufnr }
 
+                -- Safe declaration function that checks server capabilities
+                local function safe_declaration()
+                    if client.server_capabilities.declarationProvider then
+                        vim.lsp.buf.declaration()
+                    else
+                        vim.lsp.buf.definition()
+                    end
+                end
+
                 vim.keymap.set("n", "gd", vim.lsp.buf.definition, opts)
                 vim.keymap.set("n", "K", vim.lsp.buf.hover, opts)
                 vim.keymap.set("n", "<leader>rn", vim.lsp.buf.rename, opts)
                 vim.keymap.set("n", "<leader>ca", vim.lsp.buf.code_action, opts)
 
                 -- Additional LSP keybinds
-                vim.keymap.set("n", "gd", vim.lsp.buf.declaration, opts)
+                vim.keymap.set("n", "gD", safe_declaration, opts)
                 vim.keymap.set("n", "gi", vim.lsp.buf.implementation, opts)
                 vim.keymap.set("n", "go", vim.lsp.buf.type_definition, opts)
                 vim.keymap.set("n", "gr", vim.lsp.buf.references, opts)
