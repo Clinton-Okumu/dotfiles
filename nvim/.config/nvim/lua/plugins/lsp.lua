@@ -36,7 +36,7 @@ return {
                     "tailwindcss",
                     "svelte",
                 },
-                automatic_installation = true,
+                automatic_enable = true,
             })
         end,
     },
@@ -148,7 +148,7 @@ return {
             local capabilities = require("cmp_nvim_lsp").default_capabilities()
 
             -- Lua LS setup
-            require("lspconfig").lua_ls.setup({
+            vim.lsp.config('lua_ls', {
                 on_attach = on_attach,
                 capabilities = capabilities,
                 settings = {
@@ -174,7 +174,7 @@ return {
             }
 
             for _, server in ipairs(servers) do
-                require("lspconfig")[server].setup({
+                vim.lsp.config(server, {
                     on_attach = on_attach,
                     capabilities = capabilities,
                 })
