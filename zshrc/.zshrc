@@ -161,3 +161,14 @@ export PATH="$HOME/bin:$PATH"
 bindkey '^P' up-history
 bindkey '^N' down-history
 
+
+#THIS MUST BE AT THE END OF THE FILE FOR SDKMAN TO WORK!!!
+export SDKMAN_DIR="$HOME/.sdkman"
+[[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"
+
+# Force zsh to load my real config even if ZDOTDIR is hijacked
+if [[ -n "$ZDOTDIR" && "$ZDOTDIR" != "$HOME" ]]; then
+  export ZDOTDIR="$HOME"
+  source "$HOME/.zshrc"
+fi
+

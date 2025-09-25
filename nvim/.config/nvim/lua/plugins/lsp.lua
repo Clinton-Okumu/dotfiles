@@ -121,7 +121,7 @@ return {
                                 command = "_typescript.organizeImports",
                                 arguments = { vim.api.nvim_buf_get_name(0) },
                             }
-                            vim.lsp.buf.execute_command(params)
+                             client:exec_cmd(params)
                         end,
                     })
                 end
