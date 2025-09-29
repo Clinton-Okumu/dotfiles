@@ -172,3 +172,15 @@ if [[ -n "$ZDOTDIR" && "$ZDOTDIR" != "$HOME" ]]; then
   source "$HOME/.zshrc"
 fi
 
+
+# pnpm
+export PNPM_HOME="/home/clint_okumu/.local/share/pnpm"
+case ":$PATH:" in
+  *":$PNPM_HOME:"*) ;;
+  *) export PATH="$PNPM_HOME:$PATH" ;;
+esac
+# pnpm end
+
+
+# Load Angular CLI autocompletion.
+source <(ng completion script)
