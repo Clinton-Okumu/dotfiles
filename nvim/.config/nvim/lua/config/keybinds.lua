@@ -74,3 +74,6 @@ vim.keymap.set("n", "<C-d>", ":%d<CR>", { desc = "Delete whole file" })
 
 --lsp restart
 vim.keymap.set("n", "<leader>rl", "<cmd>LspRestart<CR>", { desc = "Restart LSP" })
+
+-- reload current file
+vim.keymap.set("n", "<C-S-r>", "<cmd>e!<CR>", { desc = "Reload current file" })

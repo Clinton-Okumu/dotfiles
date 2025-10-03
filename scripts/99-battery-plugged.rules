@@ -1,0 +1,1 @@
+SUBSYSTEM=="power_supply", KERNEL=="AC", ATTR{online}=="1", RUN+="/home/clint_okumu/.config/scripts/battery-plugged.sh"
