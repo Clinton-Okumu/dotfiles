@@ -23,6 +23,30 @@ return {
 			change_working_directory = "<c-\\>",
 			open_and_pick_window = "<c-o>",
 		},
+		hooks = {
+			yazi_opened = function(preselected_path, yazi_buffer_id, config)
+				-- Check if yazi started properly after a short delay
+				vim.defer_fn(function()
+					local lines = vim.api.nvim_buf_get_lines(yazi_buffer_id, 0, 1, false)
+					if #lines == 0 or lines[1] == "" then
+						-- Empty buffer, likely yazi failed to start; close the window
+						local win_id = vim.fn.bufwinid(yazi_buffer_id)
+						if win_id ~= -1 then
+							vim.api.nvim_win_close(win_id, true)
+						end
+					end
+				end, 200) -- 200ms delay to allow yazi to populate the buffer
+			end,
+			yazi_closed_successfully = function(chosen_file, config, state)
+				-- If no file was chosen and the current buffer is empty/unnamed, close it to ease quitting
+				if not chosen_file then
+					local buf = vim.api.nvim_get_current_buf()
+					if vim.fn.bufname(buf) == "" and #vim.api.nvim_buf_get_lines(buf, 0, -1, false) <= 1 then
+						vim.cmd("bd!")
+					end
+				end
+			end,
+		},
 	},
 	init = function()
 		vim.g.loaded_netrwPlugin = 1
