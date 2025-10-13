@@ -76,6 +76,19 @@ return {
 						vim.api.nvim_feedkeys("}", "n", false)
 						vim.lsp.buf.format({ bufnr = args.buf, async = true })
 					end, { buffer = args.buf })
+
+					-- Additional triggers for Python
+					if vim.bo[args.buf].filetype == "python" then
+						vim.keymap.set("i", ":", function()
+							vim.api.nvim_feedkeys(":", "n", false)
+							vim.lsp.buf.format({ bufnr = args.buf, async = true })
+						end, { buffer = args.buf })
+
+						vim.keymap.set("i", ",", function()
+							vim.api.nvim_feedkeys(",", "n", false)
+							vim.lsp.buf.format({ bufnr = args.buf, async = true })
+						end, { buffer = args.buf })
+					end
 				end
 			end,
 		})

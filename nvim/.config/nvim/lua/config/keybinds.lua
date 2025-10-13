@@ -5,10 +5,10 @@ vim.g.mapleader = " "
 vim.keymap.set("v", "J", ":m '>+1<CR>gv=gv") -- Alt Up/Down in vscode
 vim.keymap.set("v", "K", ":m '<-2<CR>gv=gv")
 
-vim.keymap.set("n", "J", "mzJ`z") -- Remap joining lines
+vim.keymap.set("n", "J", "mzJ`z")       -- Remap joining lines
 vim.keymap.set("n", "<A-d>", "<C-d>zz") -- Keep cursor in place while moving up/down page
 vim.keymap.set("n", "<C-u>", "<C-u>zz")
-vim.keymap.set("n", "n", "nzzzv") -- center screen when looping search results
+vim.keymap.set("n", "n", "nzzzv")       -- center screen when looping search results
 vim.keymap.set("n", "N", "Nzzzv")
 
 -- paste and don't replace clipboard over deleted text
@@ -45,19 +45,19 @@ vim.keymap.set("v", "<leader>y", "<Plug>OSCYankVisual")
 
 -- reload without exiting vim
 vim.keymap.set("n", "<leader>rl", function()
-	for name, _ in pairs(package.loaded) do
-		if name:match("^user_config_prefix") then -- Replace with your module prefix
-			package.loaded[name] = nil
-		end
-	end
-	dofile(vim.env.MYVIMRC)
+    for name, _ in pairs(package.loaded) do
+        if name:match("^user_config_prefix") then -- Replace with your module prefix
+            package.loaded[name] = nil
+        end
+    end
+    dofile(vim.env.MYVIMRC)
 end, { desc = "Reload full config" })
 
 vim.keymap.set("n", "<leader>u", vim.cmd.UndotreeToggle)
 
 -- source file
 vim.keymap.set("n", "<leader><leader>", function()
-	vim.cmd("so")
+    vim.cmd("so")
 end)
 
 -- Map Ctrl+S in normal mode to save and quit
@@ -74,6 +74,3 @@ vim.keymap.set("n", "<C-d>", ":%d<CR>", { desc = "Delete whole file" })
 
 --lsp restart
 vim.keymap.set("n", "<leader>rl", "<cmd>LspRestart<CR>", { desc = "Restart LSP" })
-
--- reload current file
-vim.keymap.set("n", "<C-S-r>", "<cmd>e!<CR>", { desc = "Reload current file" })

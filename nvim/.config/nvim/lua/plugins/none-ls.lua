@@ -8,8 +8,7 @@ return {
             sources = {
                 -- Formatters
                 null_ls.builtins.formatting.stylua,
-                null_ls.builtins.formatting.black,
-                null_ls.builtins.formatting.isort,
+                -- Removed black and isort to avoid conflicts with conform
             },
             on_attach = function(client, bufnr)
                 if client.name == "null-ls" then
