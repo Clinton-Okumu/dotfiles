@@ -7,6 +7,7 @@ add_newline = false
 format = """
  ➜\
 $directory\
+${custom.env}\
 ${custom.giturl}\
 $git_branch\
 $git_state\
@@ -202,6 +203,18 @@ symbol = ""
 
 format = '[ $symbol( $version) ]($style)'
 
+[custom.env]
+description = "Show .env activation status"
+command = """
+if [ -n "$CONDA_DEFAULT_ENV" ] || [ -n "$VIRTUAL_ENV" ]; then
+    echo "(.env)"
+else
+    echo ""
+fi
+"""
+when = true
+format = '[$output]($style)'
+style = "fg:yellow"
 
 [docker_context]
 symbol = ""

@@ -74,3 +74,7 @@ vim.keymap.set("n", "<C-d>", ":%d<CR>", { desc = "Delete whole file" })
 
 --lsp restart
 vim.keymap.set("n", "<leader>rl", "<cmd>LspRestart<CR>", { desc = "Restart LSP" })
+
+-- Navigate diagnostics
+vim.keymap.set("n", "<leader>gl", vim.diagnostic.goto_next, { desc = "Go to next diagnostic" })
+vim.keymap.set("n", "<leader>gL", vim.diagnostic.goto_prev, { desc = "Go to previous diagnostic" })
