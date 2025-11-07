@@ -190,7 +190,7 @@ workspace "c" {
 
 window-rule {
     match title="Firefox"
-    open-on-workspace "c"
+    open-on-workspace "b"
     open-maximized true
 }
 
