@@ -25,7 +25,8 @@
     "format-full": " {capacity}%",
     "format-icons": ["", "", "", "", ""],
     "tooltip-format": "{time}",
-    "on-click": "gnome-power-statistics"
+    "on-click": "gnome-power-statistics",
+    "on-update": "if [ \"$BAT_CAPACITY\" -lt 20 ]; then notify-send 'Battery low' 'Plug in your charger'; fi"
   },
 
   // 🌐 Network

@@ -181,6 +181,10 @@ case ":$PATH:" in
 esac
 # pnpm end
 
+# IBus configuration for Wayland
+export GTK_IM_MODULE=ibus
+export QT_IM_MODULE=ibus
+export XMODIFIERS=@im=ibus
 
 # Load Angular CLI autocompletion.
 source <(ng completion script)

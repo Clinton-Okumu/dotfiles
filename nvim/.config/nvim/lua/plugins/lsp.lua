@@ -121,13 +121,7 @@ return {
                     })
                 end
 
-                -- ESLint fix all
-                if client.name == "eslint" then
-                    vim.api.nvim_create_autocmd("BufWritePre", {
-                        buffer = bufnr,
-                        command = "EslintFixAll",
-                    })
-                end
+
                 -- Svelte format on save
                 if client.name == "svelte" then
                     vim.api.nvim_create_autocmd("BufWritePre", {
