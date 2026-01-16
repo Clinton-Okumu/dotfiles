@@ -89,6 +89,7 @@ alias tree="eza --tree"
 alias cat="bat"
 alias vim="nvim"
 alias c="clear"
+alias oc="opencode"
 
 # ========================
 # zoxide
@@ -146,7 +147,6 @@ y() {
 # ========================
 export TERM=xterm-256color
 export PGHOST="/var/run/postgresql"
-export GEMINI_API_KEY="AIzaSyAkXyOehkkd_gJDt8fBS9DZLQJ1zWt9a_8"
 export PATH=$PATH:/home/clint_okumu/.opencode/bin
 
 # Zsh autosuggestions
@@ -188,3 +188,8 @@ export XMODIFIERS=@im=ibus
 
 # Load Angular CLI autocompletion.
 source <(ng completion script)
+
+# chpwd hook
+chpwd() {
+    ls
+}

@@ -1,60 +1,122 @@
 {
+  "layer": "top",
   "position": "top",
-  "modules-left": ["niri/workspaces"],
-  "modules-center": ["niri/window"],
-  "modules-right": ["network", "bluetooth", "pulseaudio", "battery", "tray", "clock"],
+  "height": 30,
+  "spacing": 10,
 
-  // 🕒 Clock
-  "clock": {
-    "format": "<span foreground='#b4befe'></span> {:%a %d %H:%M}",
-    "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
-    "on-click": "gnome-calendar"
+  "modules-left": [
+    "niri/workspaces",
+    "niri/mode"
+  ],
+  "modules-center": [
+    "niri/window"
+  ],
+  "modules-right": [
+    "network",
+    "bluetooth",
+    "pulseaudio",
+    "battery",
+    "tray",
+    "clock"
+  ],
+
+  // -----------------------
+  // niri
+  // -----------------------
+  "niri/workspaces": {
+    "format": "{name}",
+    "disable-scroll": false,
+    "all-outputs": true
   },
 
-  // 🔋 Battery
+  "niri/window": {
+    "format": "{title}",
+    "max-length": 60,
+    "separate-outputs": true,
+    "rewrite": {
+      "(?i) — Mozilla Firefox": "",
+      "(?i) - Mozilla Firefox": "",
+      "(?i) — Brave": "",
+      "(?i) - Brave": ""
+    }
+  },
+
+  // -----------------------
+  // Clock
+  // -----------------------
+  "clock": {
+    "format": " {:%a %d %b  %H:%M}",
+    "format-alt": " {:%Y-%m-%d}   {:%H:%M:%S}",
+    "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
+    "interval": 1,
+    "on-click": "gnome-calendar",
+    "on-click-right": "bash -lc 'notify-send \"Time\" \"$(date)\"'"
+  },
+
+  // -----------------------
+  // Battery
+  // -----------------------
   "battery": {
     "states": {
       "warning": 30,
       "critical": 15
     },
     "format": "{icon} {capacity}%",
-    "format-warning": "{icon} {capacity}%",
-    "format-critical": "{icon} {capacity}%",
     "format-charging": " {capacity}%",
     "format-plugged": " {capacity}%",
-    "format-full": " {capacity}%",
+    "format-full": " {capacity}%",
     "format-icons": ["", "", "", "", ""],
-    "tooltip-format": "{time}",
-    "on-click": "gnome-power-statistics",
-    "on-update": "if [ \"$BAT_CAPACITY\" -lt 20 ]; then notify-send 'Battery low' 'Plug in your charger'; fi"
+    "tooltip-format": "Battery: {capacity}%\nStatus: {status}\nTime: {time}",
+    "interval": 10,
+    "on-click": "gnome-power-statistics"
   },
 
-  // 🌐 Network
+  // -----------------------
+  // Network
+  // -----------------------
   "network": {
-    "format-wifi": " {essid} ({signalStrength}%)",
-    "format-ethernet": "󰤭 {ifname}",
-    "format-linked": "{ifname} (No IP) ",
-    "format-disconnected": " Disconnected",
-    "tooltip-format-wifi": "SSID: {essid}\nSignal: {signalStrength}%\nIP: {ipaddr}",
-    "tooltip-format-ethernet": "{ifname}\nIP: {ipaddr}",
-    "on-click": "nm-connection-editor"
+    "format-wifi": " {essid} {signalStrength}%",
+    "format-ethernet": "󰈁 {ifname}",
+    "format-linked": "󰈁 {ifname} (no IP)",
+    "format-disconnected": " offline",
+    "tooltip-format-wifi": "SSID: {essid}\nSignal: {signalStrength}%\nIP: {ipaddr}\nGW: {gwaddr}",
+    "tooltip-format-ethernet": "{ifname}\nIP: {ipaddr}\nGW: {gwaddr}",
+    "interval": 5,
+    "on-click": "nm-connection-editor",
+    "on-click-right": "bash -lc 'nmcli dev status | sed \"s/^/ /\" | head -n 15 | notify-send \"Network\" \"$(cat)\"'"
   },
 
-  // 🎧 Audio
-  "pulseaudio": {
-    "format": "{icon} {volume}%",
-    "format-muted": " Muted",
-    "format-icons": {
-      "default": ["", "", ""]
-    },
-    "on-click": "pavucontrol"
-  },
-
-  // 📶 Bluetooth
+  // -----------------------
+  // Bluetooth
+  // -----------------------
   "bluetooth": {
     "format": " {status}",
     "format-connected": " {device_alias}",
-    "format-disabled": " Off",
-    "on-click": "blueman-manager"
+    "format-disabled": " off",
+    "tooltip-format": "{controller_alias}\n{num_connections} connected",
+    "on-click": "blueman-manager",
+    "on-click-right": "bash -lc 'bluetoothctl show | head -n 20 | notify-send \"Bluetooth\" \"$(cat)\"'"
+  },
+
+  // -----------------------
+  // Audio (Pulse / PipeWire compat)
+  // -----------------------
+  "pulseaudio": {
+    "format": "{icon} {volume}%",
+    "format-muted": " muted",
+    "format-icons": {
+      "default": ["", "", ""]
+    },
+    "scroll-step": 5,
+    "on-click": "pavucontrol",
+    "on-click-right": "bash -lc 'wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle || pactl set-sink-mute @DEFAULT_SINK@ toggle'"
+  },
+
+  // -----------------------
+  // Tray
+  // -----------------------
+  "tray": {
+    "icon-size": 16,
+    "spacing": 8
   }
 }

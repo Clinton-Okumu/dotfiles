@@ -14,7 +14,6 @@ return {
 				javascriptreact = { "prettierd", "prettier" },
 				typescript = { "prettierd", "prettier" },
 				typescriptreact = { "prettierd", "prettier" },
-				astro = { "prettierd", "prettier" },
 				php = { "php_cs_fixer" },
 				python = function(bufnr)
 					if conform.get_formatter_info("ruff_format", bufnr).available then
@@ -44,9 +43,11 @@ return {
 		-- Organize imports on save
 		vim.api.nvim_create_autocmd("BufWritePre", {
 			group = vim.api.nvim_create_augroup("LspOrganizeImports", { clear = true }),
-			pattern = { "*.py", "*.js", "*.ts", "*.jsx", "*.tsx", "*.go", "*.astro", "*.php" },
+			pattern = { "*.py", "*.js", "*.ts", "*.jsx", "*.tsx", "*.go", "*.php" },
 			callback = function(args)
-				local params = vim.lsp.util.make_range_params()
+				local clients = vim.lsp.get_clients({ bufnr = args.buf })
+				local client = clients[1]
+				local params = vim.lsp.util.make_range_params(nil, client and client.offset_encoding or "utf-8")
 				params.context = { only = { "source.organizeImports" } }
 				local result = vim.lsp.buf_request_sync(args.buf, "textDocument/codeAction", params, 500)
 				for _, res in pairs(result or {}) do

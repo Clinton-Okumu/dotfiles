@@ -30,7 +30,6 @@ return {
                     "eslint",
                     "gopls",
                     "pyright",
-                    "astro",
                     "html",
                     "cssls",
                     "tailwindcss",
@@ -155,7 +154,6 @@ return {
                 "eslint",
                 "gopls",
                 "pyright",
-                "astro",
                 "html",
                 "cssls",
                 "tailwindcss",
@@ -171,26 +169,4 @@ return {
         end,
     },
     "hrsh7th/cmp-nvim-lsp", -- for capabilities
-    {
-        "stevearc/conform.nvim",
-        config = function()
-            require("conform").setup({
-                formatters_by_ft = {
-                    lua = { "stylua" },
-                    javascript = { "prettierd", "prettier" },
-                    typescript = { "prettierd", "prettier" },
-                    html = { "prettier" },
-                    css = { "prettier" },
-                    go = { "gofumpt", "goimports" },
-                    python = { "black" },
-                    php = { "php_cs_fixer" },
-                    astro = { "prettier" },
-                    svelte = { "prettier" },
-                },
-                format_on_save = function(_)
-                    return { timeout_ms = 5000, lsp_fallback = true }
-                end,
-            })
-        end,
-    },
 }

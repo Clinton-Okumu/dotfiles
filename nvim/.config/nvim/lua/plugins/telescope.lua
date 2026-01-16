@@ -26,9 +26,7 @@ return {
         vim.keymap.set('n', '<leader>fb', builtin.buffers, { desc = 'Telescope buffers' })
 
         -- Rip grep + Fzf
-        vim.keymap.set('n', '<leader>fg', function()
-            builtin.grep_string({ search = vim.fn.input("Grep > ") });
-        end)
+        vim.keymap.set('n', '<leader>fg', builtin.live_grep, {})
 
         -- Find instance instance of current view being included
         vim.keymap.set('n', '<leader>fc', function()
