@@ -1,12 +1,15 @@
+
 {
-  "layer": "top",
+"layer": "top",
   "position": "top",
-  "height": 30,
+  "height": 40,
   "spacing": 10,
 
   "modules-left": [
-    "niri/workspaces",
-    "niri/mode"
+    "clock",
+    "custom/weather",
+    "custom/moon",
+    "niri/workspaces"
   ],
   "modules-center": [
     "niri/window"
@@ -14,10 +17,13 @@
   "modules-right": [
     "network",
     "bluetooth",
-    "pulseaudio",
+    "custom/temperature",
+    "custom/memory",
     "battery",
-    "tray",
-    "clock"
+    "backlight",
+    "pulseaudio",
+    "pulseaudio#microphone",
+    "tray"
   ],
 
   // -----------------------
@@ -25,32 +31,80 @@
   // -----------------------
   "niri/workspaces": {
     "format": "{name}",
-    "disable-scroll": false,
     "all-outputs": true
   },
 
   "niri/window": {
     "format": "{title}",
+    "format-alt": "{app_id}",
+    "format-empty": "{app_id}",
     "max-length": 60,
-    "separate-outputs": true,
-    "rewrite": {
-      "(?i) — Mozilla Firefox": "",
-      "(?i) - Mozilla Firefox": "",
-      "(?i) — Brave": "",
-      "(?i) - Brave": ""
-    }
+    "separate-outputs": true
   },
 
   // -----------------------
   // Clock
   // -----------------------
   "clock": {
-    "format": " {:%a %d %b  %H:%M}",
-    "format-alt": " {:%Y-%m-%d}   {:%H:%M:%S}",
-    "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
-    "interval": 1,
-    "on-click": "gnome-calendar",
-    "on-click-right": "bash -lc 'notify-send \"Time\" \"$(date)\"'"
+  "format": " {:%a %b %e}   {:%H:%M}",
+  "format-alt": " {:%H:%M:%S}   {:%Y-%m-%d}",
+  "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
+  "interval": 1,
+  "on-click": "gnome-calendar"
+},
+
+
+  // -----------------------
+  // Custom modules
+  // -----------------------
+  "custom/weather": {
+    "tooltip": true,
+    "format": "{}",
+    "interval": 3600,
+    "exec": "~/.config/waybar/scripts/waybar-wttr.py",
+    "return-type": "json"
+  },
+
+  "custom/moon": {
+    "format": "{}",
+    "interval": 3600,
+    "exec": "moon"
+  },
+
+  // NOTE: wallpaper setter DOES NOT belong in waybar polling.
+  // Do wallpaper in niri startup or a keybind, not a 60s loop.
+
+  "custom/temperature": {
+    "tooltip": true,
+    "format": " {}",
+    "interval": 5,
+    "exec": "cpu"
+  },
+
+  "custom/memory": {
+    "tooltip": true,
+    "format": "🧠 {}",
+    "interval": 5,
+    "exec": "memory"
+  },
+
+  // -----------------------
+  // Tray
+  // -----------------------
+  "tray": {
+    "icon-size": 18,
+    "spacing": 8
+  },
+
+  // -----------------------
+  // Backlight
+  // -----------------------
+  "backlight": {
+    "device": "intel_backlight",
+    "format": "{icon} {percent}%",
+    "format-icons": ["󰃞", "󰃟", "󰃠"],
+    "on-scroll-up": "brightnessctl -q set 5%+",
+    "on-scroll-down": "brightnessctl -q set 5%-"
   },
 
   // -----------------------
@@ -64,59 +118,60 @@
     "format": "{icon} {capacity}%",
     "format-charging": " {capacity}%",
     "format-plugged": " {capacity}%",
-    "format-full": " {capacity}%",
-    "format-icons": ["", "", "", "", ""],
-    "tooltip-format": "Battery: {capacity}%\nStatus: {status}\nTime: {time}",
-    "interval": 10,
-    "on-click": "gnome-power-statistics"
+    "format-alt": "{time} {icon}",
+    "format-icons": ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"]
   },
 
   // -----------------------
-  // Network
-  // -----------------------
-  "network": {
-    "format-wifi": " {essid} {signalStrength}%",
-    "format-ethernet": "󰈁 {ifname}",
-    "format-linked": "󰈁 {ifname} (no IP)",
-    "format-disconnected": " offline",
-    "tooltip-format-wifi": "SSID: {essid}\nSignal: {signalStrength}%\nIP: {ipaddr}\nGW: {gwaddr}",
-    "tooltip-format-ethernet": "{ifname}\nIP: {ipaddr}\nGW: {gwaddr}",
-    "interval": 5,
-    "on-click": "nm-connection-editor",
-    "on-click-right": "bash -lc 'nmcli dev status | sed \"s/^/ /\" | head -n 15 | notify-send \"Network\" \"$(cat)\"'"
-  },
-
-  // -----------------------
-  // Bluetooth
-  // -----------------------
-  "bluetooth": {
-    "format": " {status}",
-    "format-connected": " {device_alias}",
-    "format-disabled": " off",
-    "tooltip-format": "{controller_alias}\n{num_connections} connected",
-    "on-click": "blueman-manager",
-    "on-click-right": "bash -lc 'bluetoothctl show | head -n 20 | notify-send \"Bluetooth\" \"$(cat)\"'"
-  },
-
-  // -----------------------
-  // Audio (Pulse / PipeWire compat)
+  // Audio
   // -----------------------
   "pulseaudio": {
     "format": "{icon} {volume}%",
-    "format-muted": " muted",
-    "format-icons": {
-      "default": ["", "", ""]
-    },
+    "format-muted": " muted",
+    "tooltip": false,
     "scroll-step": 5,
-    "on-click": "pavucontrol",
-    "on-click-right": "bash -lc 'wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle || pactl set-sink-mute @DEFAULT_SINK@ toggle'"
+    "on-click": "pamixer -t",
+    "on-scroll-up": "pamixer -i 5",
+    "on-scroll-down": "pamixer -d 5",
+    "format-icons": {
+      "headphone": "",
+      "hands-free": "",
+      "headset": "",
+      "phone": "",
+      "portable": "",
+      "car": "",
+      "default": ["", "", ""]
+    }
+  },
+
+  "pulseaudio#microphone": {
+    "format": "{format_source}",
+    "format-source": " {volume}%",
+    "format-source-muted": " muted",
+    "scroll-step": 5,
+    "on-click": "pamixer --default-source -t",
+    "on-scroll-up": "pamixer --default-source -i 5",
+    "on-scroll-down": "pamixer --default-source -d 5"
   },
 
   // -----------------------
-  // Tray
+  // Network / Bluetooth
   // -----------------------
-  "tray": {
-    "icon-size": 16,
-    "spacing": 8
+  "network": {
+    "format-wifi": " wifi {signalStrength}%",
+    "format-ethernet": "󰈁 eth {ipaddr}/{cidr}",
+    "format-linked": "󰈁 eth {ifname} (no IP)",
+    "format-disconnected": " offline",
+    "tooltip-format-wifi": "SSID: {essid}\nIF: {ifname}\nIP: {ipaddr}\nGW: {gwaddr}",
+    "tooltip-format-ethernet": "IF: {ifname}\nIP: {ipaddr}\nGW: {gwaddr}"
+  },
+
+  "bluetooth": {
+    "format": " {status}",
+    "format-disabled": "",
+    "format-connected": " {num_connections}",
+    "tooltip-format": "{device_alias}",
+    "tooltip-format-connected": "{device_enumerate}",
+    "tooltip-format-enumerate-connected": "{device_alias}"
   }
 }

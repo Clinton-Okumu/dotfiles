@@ -16,7 +16,6 @@ input {
 
     touchpad {
         tap
-        left-handed
     }
 
     mouse {
@@ -86,7 +85,7 @@ overview {
 // Startup
 // -----------------------------
 spawn-at-startup "waybar"
-spawn-at-startup "swaybg" "-i" "/home/clint_okumu/.config/backgrounds/wallpaper.png"
+spawn-at-startup "swaybg" "-i" "/home/clint_okumu/dotfiles/niri/wallpaper.png"
 spawn-at-startup "~/.config/dunst/dunst.sh"
 
 // -----------------------------
@@ -186,6 +185,10 @@ binds {
     Mod+V { toggle-window-floating; }
     Mod+W { toggle-column-tabbed-display; }
 
+    Mod+Escape allow-inhibiting=false {
+        toggle-keyboard-shortcuts-inhibit
+    }
+
     // -----------------------------
     // Screenshots (intentional)
     // Requires: grim, slurp, wl-clipboard
@@ -209,10 +212,6 @@ binds {
     // Fullscreen → FILE ONLY
     Alt+Print {
         spawn-sh "mkdir -p \"$HOME/Pictures/Screenshots\" && grim \"$HOME/Pictures/Screenshots/Full-$(date +%F_%H-%M-%S).png\""
-    }
-
-    Mod+Escape allow-inhibiting=false {
-        toggle-keyboard-shortcuts-inhibit
     }
 
     Mod+Shift+E { quit; }
