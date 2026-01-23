@@ -1,0 +1,228 @@
+#!/usr/bin/env sh
+set -eu
+
+has() {
+  command -v "$1" >/dev/null 2>&1
+}
+
+open_kde_kcm() {
+  kcm="$1"
+
+  if has kcmshell6; then
+    run_detached kcmshell6 "$kcm"
+    return 0
+  fi
+  if has kcmshell5; then
+    run_detached kcmshell5 "$kcm"
+    return 0
+  fi
+
+  if has systemsettings; then
+    run_detached systemsettings "$kcm"
+    return 0
+  fi
+  if has systemsettings5; then
+    run_detached systemsettings5 "$kcm"
+    return 0
+  fi
+
+  return 1
+}
+
+run_detached() {
+  if has setsid; then
+    setsid -f "$@" >/dev/null 2>&1 || ("$@" >/dev/null 2>&1 &)
+  else
+    "$@" >/dev/null 2>&1 &
+  fi
+}
+
+run_detached_sh() {
+  if has setsid; then
+    setsid -f sh -lc "$1" >/dev/null 2>&1 || (sh -lc "$1" >/dev/null 2>&1 &)
+  else
+    sh -lc "$1" >/dev/null 2>&1 &
+  fi
+}
+
+run_in_terminal() {
+  cmd="$1"
+
+  if has footclient; then
+    run_detached footclient -e sh -lc "$cmd"
+    return
+  fi
+  if has foot; then
+    run_detached foot -e sh -lc "$cmd"
+    return
+  fi
+  if has kitty; then
+    run_detached kitty sh -lc "$cmd"
+    return
+  fi
+  if has alacritty; then
+    run_detached alacritty -e sh -lc "$cmd"
+    return
+  fi
+  if has wezterm; then
+    run_detached wezterm start -- sh -lc "$cmd"
+    return
+  fi
+  if has gnome-terminal; then
+    run_detached gnome-terminal -- sh -lc "$cmd"
+    return
+  fi
+  if has konsole; then
+    run_detached konsole -e sh -lc "$cmd"
+    return
+  fi
+
+  # Fallback: try running directly.
+  run_detached_sh "$cmd"
+}
+
+open_network_gui() {
+  if open_kde_kcm kcm_networkmanagement; then
+    return 0
+  fi
+  if has gnome-control-center; then
+    run_detached_sh 'gnome-control-center wifi || gnome-control-center network'
+    return 0
+  fi
+  if has nm-connection-editor; then
+    run_detached nm-connection-editor
+    return 0
+  fi
+  if has iwgtk; then
+    run_detached iwgtk
+    return 0
+  fi
+  return 1
+}
+
+open_bluetooth_gui() {
+  if open_kde_kcm kcm_bluetooth; then
+    return 0
+  fi
+  if has gnome-control-center; then
+    run_detached_sh 'gnome-control-center bluetooth'
+    return 0
+  fi
+  if has blueman-manager; then
+    run_detached blueman-manager
+    return 0
+  fi
+  return 1
+}
+
+open_audio_gui() {
+  if has pavucontrol; then
+    run_detached pavucontrol
+    return 0
+  fi
+  if has pwvucontrol; then
+    run_detached pwvucontrol
+    return 0
+  fi
+  if open_kde_kcm kcm_audio; then
+    return 0
+  fi
+  if open_kde_kcm kcm_pulseaudio; then
+    return 0
+  fi
+  if has gnome-control-center; then
+    run_detached_sh 'gnome-control-center sound'
+    return 0
+  fi
+  return 1
+}
+
+open_datetime_gui() {
+  if open_kde_kcm kcm_clock; then
+    return 0
+  fi
+  if has gnome-control-center; then
+    run_detached_sh 'gnome-control-center datetime'
+    return 0
+  fi
+  return 1
+}
+
+open_power_gui() {
+  if open_kde_kcm kcm_powerdevil; then
+    return 0
+  fi
+  if has gnome-control-center; then
+    run_detached_sh 'gnome-control-center power'
+    return 0
+  fi
+  if has gnome-power-statistics; then
+    run_detached gnome-power-statistics
+    return 0
+  fi
+  return 1
+}
+
+open_display_gui() {
+  if open_kde_kcm kcm_kscreen; then
+    return 0
+  fi
+  if has gnome-control-center; then
+    run_detached_sh 'gnome-control-center display'
+    return 0
+  fi
+  if has wdisplays; then
+    run_detached wdisplays
+    return 0
+  fi
+  return 1
+}
+
+open_calendar_app() {
+  if has kalendar; then
+    run_detached kalendar
+    return 0
+  fi
+  if has korganizer; then
+    run_detached korganizer
+    return 0
+  fi
+  return 1
+}
+
+cmd="${1:-}"
+case "$cmd" in
+  network)
+    open_network_gui || run_in_terminal nmtui
+    ;;
+  network-tui)
+    run_in_terminal nmtui
+    ;;
+  bluetooth)
+    open_bluetooth_gui || run_in_terminal bluetoothctl
+    ;;
+  bluetooth-tui)
+    run_in_terminal bluetoothctl
+    ;;
+  audio)
+    open_audio_gui || run_in_terminal 'pw-top'
+    ;;
+  datetime)
+    open_datetime_gui || true
+    ;;
+  calendar)
+    open_calendar_app || open_datetime_gui || true
+    ;;
+  power)
+    open_power_gui || run_in_terminal 'upower -d; read -r _'
+    ;;
+  power-tui)
+    run_in_terminal 'upower -d; read -r _'
+    ;;
+  display)
+    open_display_gui || true
+    ;;
+  *)
+    exit 0
+    ;;
+esac

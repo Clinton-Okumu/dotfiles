@@ -3,7 +3,7 @@ return {
 		"nvim-lualine/lualine.nvim",
 		dependencies = { "nvim-tree/nvim-web-devicons" },
 		opts = function(_, opts)
-			opts.theme = "tokyonight"
+			opts.theme = "auto"
 
 			-- Define default sections
 			opts.sections = vim.tbl_deep_extend("force", opts.sections or {}, {

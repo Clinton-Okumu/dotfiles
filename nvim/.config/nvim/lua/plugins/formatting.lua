@@ -26,10 +26,9 @@ return {
 				["*"] = { "codespell" },
 				["_"] = { "trim_whitespace" },
 			},
-			format_on_save = {
-				lsp_fallback = true,
-				timeout_ms = 500,
-			},
+			-- VSCode-like workflow:
+			-- - no format-on-save
+			-- - keep manual formatting via Conform (see <leader>cf mapping below)
 			formatters = {
 				black = { prepend_args = { "--fast" } },
 				php_cs_fixer = {
@@ -40,57 +39,77 @@ return {
 			},
 		})
 
-		-- Organize imports on save
-		vim.api.nvim_create_autocmd("BufWritePre", {
-			group = vim.api.nvim_create_augroup("LspOrganizeImports", { clear = true }),
-			pattern = { "*.py", "*.js", "*.ts", "*.jsx", "*.tsx", "*.go", "*.php" },
-			callback = function(args)
-				local clients = vim.lsp.get_clients({ bufnr = args.buf })
-				local client = clients[1]
-				local params = vim.lsp.util.make_range_params(nil, client and client.offset_encoding or "utf-8")
-				params.context = { only = { "source.organizeImports" } }
-				local result = vim.lsp.buf_request_sync(args.buf, "textDocument/codeAction", params, 500)
-				for _, res in pairs(result or {}) do
-					for _, action in pairs(res.result or {}) do
-						if action.edit then
-							vim.lsp.util.apply_workspace_edit(action.edit, "utf-8")
-						elseif action.command then
-							vim.lsp.buf.execute_command(action.command)
-						end
-					end
-				end
-			end,
-		})
+		vim.keymap.set({ "n", "v" }, "<leader>cf", function()
+			conform.format({ lsp_fallback = true, timeout_ms = 2000 })
+		end, { desc = "Format (Conform)" })
 
-		-- Enable LSP on-type formatting for supported servers
+		-- VSCode-like on-type formatting for JS/TS: triggers small formatting changes
+		-- on characters like `;` and `}` using textDocument/onTypeFormatting.
 		vim.api.nvim_create_autocmd("LspAttach", {
 			callback = function(args)
 				local client = vim.lsp.get_client_by_id(args.data.client_id)
-				if client and client.server_capabilities.documentOnTypeFormattingProvider then
-					-- Trigger format after certain keys (e.g., ;, }, >)
-					vim.keymap.set("i", ";", function()
-						vim.api.nvim_feedkeys(";", "n", false)
-						vim.lsp.buf.format({ bufnr = args.buf, async = true })
-					end, { buffer = args.buf })
-
-					vim.keymap.set("i", "}", function()
-						vim.api.nvim_feedkeys("}", "n", false)
-						vim.lsp.buf.format({ bufnr = args.buf, async = true })
-					end, { buffer = args.buf })
-
-					-- Additional triggers for Python
-					if vim.bo[args.buf].filetype == "python" then
-						vim.keymap.set("i", ":", function()
-							vim.api.nvim_feedkeys(":", "n", false)
-							vim.lsp.buf.format({ bufnr = args.buf, async = true })
-						end, { buffer = args.buf })
-
-						vim.keymap.set("i", ",", function()
-							vim.api.nvim_feedkeys(",", "n", false)
-							vim.lsp.buf.format({ bufnr = args.buf, async = true })
-						end, { buffer = args.buf })
-					end
+				if not client then
+					return
 				end
+
+				local ft = vim.bo[args.buf].filetype
+				local is_js_ts = ft == "javascript"
+					or ft == "javascriptreact"
+					or ft == "typescript"
+					or ft == "typescriptreact"
+					or ft == "jsx"
+					or ft == "tsx"
+				if not is_js_ts then
+					return
+				end
+
+				local provider = client.server_capabilities.documentOnTypeFormattingProvider
+				if not provider then
+					return
+				end
+
+				if vim.b[args.buf].on_type_format_setup then
+					return
+				end
+				vim.b[args.buf].on_type_format_setup = true
+
+				local triggers = { [provider.firstTriggerCharacter] = true }
+				for _, ch in ipairs(provider.moreTriggerCharacter or {}) do
+					triggers[ch] = true
+				end
+
+				vim.api.nvim_create_autocmd("InsertCharPre", {
+					buffer = args.buf,
+					callback = function()
+						local ch = vim.v.char
+						if not triggers[ch] then
+							return
+						end
+
+						if vim.b[args.buf].on_type_formatting then
+							return
+						end
+						vim.b[args.buf].on_type_formatting = true
+
+						vim.schedule(function()
+							local ok, params = pcall(vim.lsp.util.make_position_params, 0, client.offset_encoding)
+							if not ok then
+								vim.b[args.buf].on_type_formatting = false
+								return
+							end
+
+							params.ch = ch
+							params.options = vim.lsp.util.make_formatting_params().options
+
+							vim.lsp.buf_request(args.buf, "textDocument/onTypeFormatting", params, function(_, res)
+								if res then
+									vim.lsp.util.apply_text_edits(res, args.buf, client.offset_encoding)
+								end
+								vim.b[args.buf].on_type_formatting = false
+							end)
+						end)
+					end,
+				})
 			end,
 		})
 	end,

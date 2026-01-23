@@ -128,7 +128,14 @@ new_tmux () {
         notify-send "$notification"
     fi
 }
-alias tm=new_tmux
+
+# tmux shortcuts
+alias tn='tmux new -s'        # tmux new session
+alias ta='tmux attach -t'    # attach to session
+alias tl='tmux ls'           # list sessions
+alias tk='tmux kill-session -t'  # kill a session
+alias tks='tmux kill-server' # kill all sessions
+
 
 # ========================
 # Yazi helper

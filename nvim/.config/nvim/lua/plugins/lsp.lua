@@ -74,6 +74,13 @@ return {
             local on_attach = function(client, bufnr)
                 local opts = { noremap = true, silent = true, buffer = bufnr }
 
+                local function source_action(only)
+                    vim.lsp.buf.code_action({
+                        apply = true,
+                        context = { only = only, diagnostics = {} },
+                    })
+                end
+
                 -- Safe declaration function that checks server capabilities
                 local function safe_declaration()
                     if client.server_capabilities.declarationProvider then
@@ -106,30 +113,23 @@ return {
                 vim.keymap.set({ "n", "x" }, "<F3>", function() vim.lsp.buf.format({ async = true }) end, opts)
                 vim.keymap.set("n", "<F4>", vim.lsp.buf.code_action, opts)
 
-                -- Organize imports for TypeScript/JavaScript
-                if client.name == "ts_ls" then
-                    vim.api.nvim_create_autocmd("BufWritePre", {
-                        buffer = bufnr,
-                        callback = function()
-                            local params = {
-                                command = "_typescript.organizeImports",
-                                arguments = { vim.api.nvim_buf_get_name(0) },
-                            }
-                             client:exec_cmd(params)
-                        end,
-                    })
+                -- VSCode-ish explicit actions (manual, not on save)
+                if client.server_capabilities.codeActionProvider then
+                    vim.keymap.set("n", "<leader>li", function()
+                        source_action({ "source.organizeImports" })
+                    end, vim.tbl_extend("force", opts, { desc = "Organize imports" }))
+
+                    vim.keymap.set("n", "<leader>lf", function()
+                        source_action({ "source.fixAll" })
+                    end, vim.tbl_extend("force", opts, { desc = "Fix all" }))
                 end
+
+                -- Organize imports for TypeScript/JavaScript
+                -- Note: organize-imports-on-save disabled (VSCode-like workflow)
 
 
                 -- Svelte format on save
-                if client.name == "svelte" then
-                    vim.api.nvim_create_autocmd("BufWritePre", {
-                        buffer = bufnr,
-                        callback = function()
-                            vim.lsp.buf.format({ bufnr = bufnr })
-                        end,
-                    })
-                end
+                -- Note: format-on-save disabled (VSCode-like workflow)
             end
 
             -- Capabilities from cmp-nvim-lsp

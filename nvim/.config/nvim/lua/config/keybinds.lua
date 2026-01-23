@@ -34,7 +34,7 @@ vim.keymap.set("n", "<leader>dg", "<cmd>DogeGenerate<cr>")
 vim.keymap.set("n", "<leader>cc", "<cmd>!php-cs-fixer fix % --using-cache=no<cr>")
 
 -- Replace all instances of whatever is under cursor (on line)
-vim.keymap.set("n", "<leader>s", [[:s/\<<C-r><C-w>\>//gI<Left><Left><Left>]])
+vim.keymap.set("n", "<leader>sr", [[:s/\<<C-r><C-w>\>//gI<Left><Left><Left>]], { desc = "Substitute word" })
 
 -- make file executable
 vim.keymap.set("n", "<leader>x", "<cmd>!chmod +x %<CR>", { silent = true })
@@ -44,14 +44,14 @@ vim.keymap.set("n", "<leader>y", "<Plug>OSCYankOperator")
 vim.keymap.set("v", "<leader>y", "<Plug>OSCYankVisual")
 
 -- reload without exiting vim
-vim.keymap.set("n", "<leader>rl", function()
+vim.keymap.set("n", "<leader>rc", function()
     for name, _ in pairs(package.loaded) do
         if name:match("^user_config_prefix") then -- Replace with your module prefix
             package.loaded[name] = nil
         end
     end
     dofile(vim.env.MYVIMRC)
-end, { desc = "Reload full config" })
+end, { desc = "Reload config" })
 
 vim.keymap.set("n", "<leader>u", vim.cmd.UndotreeToggle)
 
@@ -60,11 +60,11 @@ vim.keymap.set("n", "<leader><leader>", function()
     vim.cmd("so")
 end)
 
--- Map Ctrl+S in normal mode to save and quit
-vim.keymap.set("n", "<C-s>", ":w<CR>", { desc = "Save and quit" })
+-- Map Ctrl+S in normal mode to save
+vim.keymap.set("n", "<C-s>", ":w<CR>", { desc = "Save" })
 
--- Map Ctrl+S in insert mode to save and quit (exits insert mode first)
-vim.keymap.set("i", "<C-s>", "<Esc>:w<CR>", { desc = "Save and quit" })
+-- Map Ctrl+S in insert mode to save (exits insert mode first)
+vim.keymap.set("i", "<C-s>", "<Esc>:w<CR>", { desc = "Save" })
 
 -- Copy the contents of a whole file using ctrl+c
 vim.keymap.set("n", "<C-c>", ":%y+<CR>", { desc = "Copy whole file" })
@@ -73,7 +73,7 @@ vim.keymap.set("n", "<C-c>", ":%y+<CR>", { desc = "Copy whole file" })
 vim.keymap.set("n", "<C-d>", ":%d<CR>", { desc = "Delete whole file" })
 
 --lsp restart
-vim.keymap.set("n", "<leader>rl", "<cmd>LspRestart<CR>", { desc = "Restart LSP" })
+vim.keymap.set("n", "<leader>lr", "<cmd>LspRestart<CR>", { desc = "Restart LSP" })
 
 -- Navigate diagnostics
 vim.keymap.set("n", "<leader>gl", vim.diagnostic.goto_next, { desc = "Go to next diagnostic" })

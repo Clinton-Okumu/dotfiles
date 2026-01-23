@@ -46,12 +46,13 @@
   // Clock
   // -----------------------
   "clock": {
-  "format": " {:%a %b %e}   {:%H:%M}",
-  "format-alt": " {:%H:%M:%S}   {:%Y-%m-%d}",
-  "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
+  "format": " {:%H:%M}",
+  "format-alt": " {:%a %b %e}   {:%H:%M:%S}",
+  "tooltip-format": "{:%A, %B %e, %Y}",
   "interval": 1,
-  "on-click": "gnome-calendar"
-},
+  "on-click": "~/.config/waybar/scripts/waybar-open calendar",
+  "on-click-right": "~/.config/waybar/scripts/waybar-open datetime"
+ },
 
 
   // -----------------------
@@ -103,6 +104,7 @@
     "device": "intel_backlight",
     "format": "{icon} {percent}%",
     "format-icons": ["󰃞", "󰃟", "󰃠"],
+    "on-click": "~/.config/waybar/scripts/waybar-open display",
     "on-scroll-up": "brightnessctl -q set 5%+",
     "on-scroll-down": "brightnessctl -q set 5%-"
   },
@@ -119,7 +121,9 @@
     "format-charging": " {capacity}%",
     "format-plugged": " {capacity}%",
     "format-alt": "{time} {icon}",
-    "format-icons": ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"]
+    "format-icons": ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
+    "on-click": "~/.config/waybar/scripts/waybar-open power",
+    "on-click-right": "~/.config/waybar/scripts/waybar-open power-tui"
   },
 
   // -----------------------
@@ -131,6 +135,7 @@
     "tooltip": false,
     "scroll-step": 5,
     "on-click": "pamixer -t",
+    "on-click-right": "~/.config/waybar/scripts/waybar-open audio",
     "on-scroll-up": "pamixer -i 5",
     "on-scroll-down": "pamixer -d 5",
     "format-icons": {
@@ -150,6 +155,7 @@
     "format-source-muted": " muted",
     "scroll-step": 5,
     "on-click": "pamixer --default-source -t",
+    "on-click-right": "~/.config/waybar/scripts/waybar-open audio",
     "on-scroll-up": "pamixer --default-source -i 5",
     "on-scroll-down": "pamixer --default-source -d 5"
   },
@@ -163,7 +169,9 @@
     "format-linked": "󰈁 eth {ifname} (no IP)",
     "format-disconnected": " offline",
     "tooltip-format-wifi": "SSID: {essid}\nIF: {ifname}\nIP: {ipaddr}\nGW: {gwaddr}",
-    "tooltip-format-ethernet": "IF: {ifname}\nIP: {ipaddr}\nGW: {gwaddr}"
+    "tooltip-format-ethernet": "IF: {ifname}\nIP: {ipaddr}\nGW: {gwaddr}",
+    "on-click": "~/.config/waybar/scripts/waybar-open network",
+    "on-click-right": "~/.config/waybar/scripts/waybar-open network-tui"
   },
 
   "bluetooth": {
@@ -172,6 +180,8 @@
     "format-connected": " {num_connections}",
     "tooltip-format": "{device_alias}",
     "tooltip-format-connected": "{device_enumerate}",
-    "tooltip-format-enumerate-connected": "{device_alias}"
+    "tooltip-format-enumerate-connected": "{device_alias}",
+    "on-click": "~/.config/waybar/scripts/waybar-open bluetooth",
+    "on-click-right": "~/.config/waybar/scripts/waybar-open bluetooth-tui"
   }
 }
