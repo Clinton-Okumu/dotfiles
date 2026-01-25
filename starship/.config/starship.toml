@@ -109,7 +109,7 @@ RedHatEnterprise = "󱄛"
 #format = '[ $user ]($style)'
 
 [directory]
-style = "sapphire"
+style = "mauve"
 format = "[ $path ]($style)"
 #truncation_length = 4
 #truncation_symbol = "…/"
@@ -147,10 +147,10 @@ when = 'git rev-parse --is-inside-work-tree 2> /dev/null'
 format = "at $output"
 
 [git_branch]
-symbol = "[](black) "
+symbol = "[](surface0) "
 # format =  ' [$symbol$branch(:$remote_branch)]($style)[]'
-style = "fg:lavender bg:black"
-format =  '  on [$symbol$branch]($style)[](black)'
+style = "fg:mauve bg:surface0"
+format =  '  on [$symbol$branch]($style)[](surface0)'
 
 [git_status]
 format = ' [($all_status$ahead_behind )]($style)'
@@ -234,7 +234,7 @@ disabled = true
 disabled = false
 success_symbol = '[𝘹](bold fg:green)'
 error_symbol = '[𝘹](bold fg:red)'
-vimcmd_symbol = '[](bold fg:creen)'
+vimcmd_symbol = '[](bold fg:green)'
 vimcmd_replace_one_symbol = '[](bold fg:purple)'
 vimcmd_replace_symbol = '[](bold fg:purple)'
 vimcmd_visual_symbol = '[](bold fg:lavender)'
