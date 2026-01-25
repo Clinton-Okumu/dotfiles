@@ -22,7 +22,7 @@
   "mangoLayoutBorderSize": -1,
   "use24HourClock": true,
   "showSeconds": true,
-  "useFahrenheit": true,
+  "useFahrenheit": false,
   "nightModeEnabled": false,
   "animationSpeed": 1,
   "customAnimationDuration": 257,
