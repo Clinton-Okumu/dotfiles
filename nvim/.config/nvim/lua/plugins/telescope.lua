@@ -14,11 +14,18 @@ return {
                         ["<C-q>"] = actions.send_selected_to_qflist + actions.open_qflist, -- send selected to quickfixlist
                     }
                 }
-            }
+            },
+            pickers = {
+                find_files = {
+                    hidden = true,
+                },
+            },
         })
 
         local builtin = require('telescope.builtin')
-        vim.keymap.set('n', '<leader>ff', builtin.find_files, {})
+        vim.keymap.set('n', '<leader>ff', function()
+            builtin.find_files({ hidden = true })
+        end, {})
         vim.keymap.set('n', '<leader>fG', builtin.git_files, { desc = 'Telescope git files' })
         vim.keymap.set('n', '<leader>fo', builtin.oldfiles, {})
         vim.keymap.set('n', '<leader>fq', builtin.quickfix, {})
@@ -41,7 +48,7 @@ return {
 
         -- find files in vim config
         vim.keymap.set('n', '<leader>fi', function()
-            builtin.find_files({ cwd = "~/.config/nvim/" });
+            builtin.find_files({ cwd = "~/.config/nvim/", hidden = true });
         end)
     end
 }
