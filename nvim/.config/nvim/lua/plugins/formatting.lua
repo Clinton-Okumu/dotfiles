@@ -22,19 +22,24 @@ return {
 						return { "isort", "black" }
 					end
 				end,
-				sql = { "sqlfluff" }, -- Added for SQL formatting
+				sql = { "sqlfluff" },
 				["*"] = { "codespell" },
 				["_"] = { "trim_whitespace" },
 			},
-			-- VSCode-like workflow:
-			-- - no format-on-save
-			-- - keep manual formatting via Conform (see <leader>cf mapping below)
+			-- Format on save for all supported languages
+			format_on_save = {
+				timeout_ms = 2000,
+				lsp_fallback = true,
+			},
 			formatters = {
 				black = { prepend_args = { "--fast" } },
 				php_cs_fixer = {
 					command = "php-cs-fixer",
 					args = { "fix", "--quiet", "$FILENAME" },
 					stdin = false,
+					env = {
+						PHP_CS_FIXER_IGNORE_ENV = "1",
+					},
 				},
 			},
 		})

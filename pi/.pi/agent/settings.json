@@ -1,0 +1,10 @@
+{
+  "lastChangelogVersion": "0.80.2",
+  "defaultProvider": "opencode",
+  "defaultModel": "deepseek-v4-flash-free",
+  "defaultThinkingLevel": "high",
+  "packages": [
+    "npm:pi-opencode-bridge"
+  ],
+  "theme": "dark"
+}

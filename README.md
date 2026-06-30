@@ -12,7 +12,9 @@ Personal dotfiles for a fully customized and productive development setup on a W
 | Folder     | Description |
 |------------|-------------|
 | `ghostty/` | Configuration for [Ghostty](https://github.com/wez/ghostty), a GPU-accelerated terminal emulator. |
+| `herdr/`   | Terminal multiplexer & AI agent workspace manager — [herdr](https://github.com/nicbn/herdr). Managed via stow. |
 | `nvim/`    | My [Neovim](https://neovim.io/) setup with full LSP, autocompletion, and theme customizations (uses LazyVim-style structure). |
+| `pi/`      | Configuration for [pi](https://github.com/earendil-works/pi), an AI coding agent. Includes settings, keybindings, themes, and custom extensions. |
 | `sway/`    | Config files for [Sway](https://swaywm.org/), a tiling window manager for Wayland. Includes keybindings, startup apps, and layout. |
 | `tmux/`    | Terminal multiplexer configuration for [tmux](https://github.com/tmux/tmux), optimized for remote sessions and split workflows. |
 | `waybar/`  | Status bar config for Sway (uses [Waybar](https://github.com/Alexays/Waybar)), styled to match my overall theme. |

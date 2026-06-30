@@ -111,6 +111,12 @@ prefix = "ctrl+a"
 # directory = "~/.herdr/worktrees"
 
 [ui]
+# Draw borders around split panes with rounded corners.
+pane_borders = true
+
+# Keep split panes visually separated instead of sharing divider borders.
+pane_gaps = true
+
 # Sidebar width (auto-scaled based on workspace names, this sets the default)
 # sidebar_width = 26
 
@@ -207,3 +213,6 @@ pane_history = false
 # Maximum scrollback buffer size in bytes retained per pane terminal.
 # Matches Ghostty's default scrollback-limit behavior.
 # scrollback_limit_bytes = 10000000
+
+[update]
+channel = "preview"

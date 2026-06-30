@@ -24,7 +24,7 @@ set.smartcase = true
 set.termguicolors = true
 set.background = "dark"
 set.signcolumn = "yes"
-set.cmdheight = 0
+set.cmdheight = 1
 
 -- cursor line
 set.cursorline = true

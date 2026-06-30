@@ -34,6 +34,9 @@ export PATH="$HOME/.local/bin:$HOME/.cargo/bin:$PATH:/home/clint_okumu/.opencode
 export EDITOR="nvim"
 export SUDO_EDITOR="$EDITOR"
 
+# Force Zed to use the Intel GPU instead of buggy NVK (Nouveau Vulkan) on Quadro
+export ZED_DEVICE_ID=0x0416
+
 # ========================
 # fzf
 # ========================
@@ -136,7 +139,6 @@ alias tl='tmux ls'           # list sessions
 alias tk='tmux kill-session -t'  # kill a session
 alias tks='tmux kill-server' # kill all sessions
 
-
 # ========================
 # Yazi helper
 # ========================
@@ -168,7 +170,6 @@ export PATH="$HOME/bin:$PATH"
 bindkey '^P' up-history
 bindkey '^N' down-history
 
-
 #THIS MUST BE AT THE END OF THE FILE FOR SDKMAN TO WORK!!!
 export SDKMAN_DIR="$HOME/.sdkman"
 [[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"
@@ -178,7 +179,6 @@ if [[ -n "$ZDOTDIR" && "$ZDOTDIR" != "$HOME" ]]; then
   export ZDOTDIR="$HOME"
   source "$HOME/.zshrc"
 fi
-
 
 # pnpm
 export PNPM_HOME="/home/clint_okumu/.local/share/pnpm"
@@ -195,3 +195,7 @@ source <(ng completion script)
 chpwd() {
     ls
 }
+export PATH="$HOME/.npm-global/bin:$PATH"
+
+# Added by Antigravity CLI installer
+export PATH="/home/clint_okumu/.local/bin:$PATH"

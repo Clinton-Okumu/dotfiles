@@ -75,6 +75,10 @@ vim.keymap.set("n", "<C-d>", ":%d<CR>", { desc = "Delete whole file" })
 --lsp restart
 vim.keymap.set("n", "<leader>lr", "<cmd>LspRestart<CR>", { desc = "Restart LSP" })
 
+-- Mason
+vim.keymap.set("n", "<leader>lm", "<cmd>Mason<CR>", { desc = "Open Mason" })
+
 -- Navigate diagnostics
 vim.keymap.set("n", "<leader>gl", vim.diagnostic.goto_next, { desc = "Go to next diagnostic" })
 vim.keymap.set("n", "<leader>gL", vim.diagnostic.goto_prev, { desc = "Go to previous diagnostic" })
+vim.keymap.set("n", "<leader>ge", vim.diagnostic.open_float, { desc = "Show diagnostic" })

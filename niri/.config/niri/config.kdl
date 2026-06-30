@@ -5,24 +5,37 @@
 prefer-no-csd
 
 // -----------------------------
+// Environment
+// -----------------------------
+environment {
+    GTK_IM_MODULE "ibus"
+    QT_IM_MODULE "ibus"
+    XMODIFIERS "@im=ibus"
+    ZED_DEVICE_ID "0x0416"
+}
+
+// -----------------------------
 // Input
 // -----------------------------
 input {
     keyboard {
-        repeat-delay 200
-        repeat-rate 35
+        repeat-delay 280
+        repeat-rate 30
         numlock
     }
 
     touchpad {
         tap
+        natural-scroll
     }
 
     mouse {
         left-handed
     }
 
-    trackpoint {}
+    trackpoint {
+        natural-scroll
+    }
 
     focus-follows-mouse max-scroll-amount="0%"
 }
@@ -85,9 +98,12 @@ overview {
 // Startup
 // -----------------------------
 // DMS runs via systemd user service (dms.service)
-// spawn-at-startup "swaybg" "-i" "/home/clint_okumu/dotfiles/niri/wallpaper.png"
+spawn-at-startup "swaybg" "-i" "/home/clint_okumu/dotfiles/niri/wallpaper.png"
 
 spawn-at-startup "~/.config/dunst/dunst.sh"
+
+// IBus input method for Wayland
+spawn-at-startup "ibus-daemon" "-drxR"
 
 // -----------------------------
 // Animations
@@ -116,6 +132,24 @@ window-rule {
 window-rule {
     geometry-corner-radius 4
     clip-to-geometry true
+}
+
+// Kitty (herdr host): rounded corners + blur
+window-rule {
+    match app-id="^kitty$"
+    geometry-corner-radius 10
+    clip-to-geometry true
+    background-effect {
+        blur true
+    }
+}
+
+// Global blur quality settings
+blur {
+    passes 3
+    offset 3.0
+    noise 0.02
+    saturation 1.5
 }
 
 // -----------------------------
