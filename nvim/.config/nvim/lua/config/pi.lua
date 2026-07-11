@@ -250,59 +250,44 @@ function M.run_pi_async(prompt, args, opts)
 	return buf, win, job_id
 end
 
--- ─── Floating Terminal for Pi ──────────────────────────────────────────────
+-- ─── Side Panel (Vertical Split) for Pi ────────────────────────────────────
 
-local pi_terminal = {
+local pi_panel = {
 	buf = -1,
 	win = -1,
 }
 
---- Toggle a floating terminal running pi
-function M.toggle_pi_terminal()
-	if vim.api.nvim_win_is_valid(pi_terminal.win) then
-		vim.api.nvim_win_hide(pi_terminal.win)
+--- Toggle pi in a vertical split beside the current file
+function M.toggle_pi_panel()
+	if vim.api.nvim_win_is_valid(pi_panel.win) then
+		vim.api.nvim_win_close(pi_panel.win, true)
+		pi_panel.win = -1
 		return
 	end
 
-	local width = math.floor(vim.o.columns * config.term_width)
-	local height = math.floor(vim.o.lines * config.term_height)
-	local row = math.floor((vim.o.lines - height) / 2)
-	local col = math.floor((vim.o.columns - width) / 2)
+	-- Open a vertical split to the right, 40% of screen width
+	vim.cmd("rightbelow vertical " .. math.floor(vim.o.columns * 0.4) .. "new")
+	local win = vim.api.nvim_get_current_win()
+	local buf = vim.api.nvim_get_current_buf()
 
-	local buf = pi_terminal.buf
-	if not vim.api.nvim_buf_is_valid(buf) then
-		buf = vim.api.nvim_create_buf(false, true)
-		pi_terminal.buf = buf
-	end
+	-- Store for toggling
+	pi_panel.win = win
+	pi_panel.buf = buf
 
-	local win = vim.api.nvim_open_win(buf, true, {
-		relative = "editor",
-		width = width,
-		height = height,
-		row = row,
-		col = col,
-		style = "minimal",
-		border = config.border,
-		title = " Pi ",
-		title_pos = "center",
+	-- Configure the buffer as a terminal
+	vim.bo[buf].buftype = "terminal"
+	vim.bo[buf].bufhidden = "wipe"
+	vim.fn.termopen(config.pi_cmd, {
+		on_exit = function()
+			vim.schedule(function()
+				if vim.api.nvim_win_is_valid(win) then
+					vim.api.nvim_win_close(win, true)
+				end
+				pi_panel.win = -1
+			end)
+		end,
 	})
-	pi_terminal.win = win
-
-	-- Start terminal if this is a fresh buffer
-	if vim.bo[buf].buftype ~= "terminal" then
-		vim.fn.termopen(config.pi_cmd, {
-			on_exit = function()
-				-- Auto-close the window when pi exits
-				vim.schedule(function()
-					if vim.api.nvim_win_is_valid(win) then
-						vim.api.nvim_win_close(win, true)
-					end
-					pi_terminal.win = -1
-				end)
-			end,
-		})
-		vim.cmd("startinsert!")
-	end
+	vim.cmd("startinsert!")
 end
 
 -- ─── Quick Actions ─────────────────────────────────────────────────────────
@@ -400,8 +385,8 @@ end
 function M.setup()
 	local map = vim.keymap.set
 
-	-- Floating terminal
-	map("n", "<leader>pt", M.toggle_pi_terminal, { desc = "Toggle pi floating terminal" })
+	-- Side panel (vertical split beside file)
+	map("n", "<leader>pt", M.toggle_pi_panel, { desc = "Toggle pi side panel (right split)" })
 
 	-- Quick actions
 	map("n", "<leader>pa", M.ask_question, { desc = "Ask pi a question" })

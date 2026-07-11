@@ -156,7 +156,7 @@ This document provides a simple and organized overview of all the custom keybind
 
 | Mode   | Keybinding   | Action                                         |
 |--------|--------------|------------------------------------------------|
-| Normal | `<leader>pt` | Toggle pi floating terminal (interactive mode) |
+| Normal | `<leader>pt` | Toggle pi side panel (vertical split beside file) |
 | Normal | `<leader>pa` | Ask pi a question (prompts for input)          |
 | Normal | `<leader>pf` | Ask pi about current file                      |
 | Visual | `<leader>ps` | Ask pi about visual selection                  |
@@ -164,7 +164,7 @@ This document provides a simple and organized overview of all the custom keybind
 
 ### Usage
 
-- **Floating terminal** (`<leader>pt`): Opens an interactive pi session in a floating window. Toggle on/off.
+- **Side panel** (`<leader>pt`): Opens an interactive pi session in a vertical split to the right of your current file. Toggle on/off.
 - **Quick ask** (`<leader>pa`): Prompts for a question and runs `pi -p` asynchronously. Output appears in a floating scratch buffer.
 - **File context** (`<leader>pf`): Sends the current buffer content along with your question to pi.
 - **Selection** (`<leader>ps`): In visual mode, sends the selected code to pi with your question.
@@ -176,11 +176,7 @@ The integration is defined in `lua/config/pi.lua`. Key settings you can tweak:
 
 ```lua
 local config = {
-    pi_cmd = "pi",            -- pi command path
-    quick_args = { "-p" },     -- args for quick ask mode
-    term_width = 0.8,          -- floating terminal width (% of editor)
-    term_height = 0.8,         -- floating terminal height (% of editor)
-    border = "rounded",        -- window border style
+    pi_cmd = "pi",   -- pi command path
 }
 ```
 
