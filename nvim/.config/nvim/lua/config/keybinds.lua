@@ -55,10 +55,14 @@ end, { desc = "Reload config" })
 
 vim.keymap.set("n", "<leader>u", vim.cmd.UndotreeToggle)
 
--- source file
+-- source current file (handles both Lua and Vimscript)
 vim.keymap.set("n", "<leader><leader>", function()
-    vim.cmd("so")
-end)
+    if vim.bo.filetype == "lua" or vim.fn.expand("%:e") == "lua" then
+        dofile(vim.fn.expand("%:p"))
+    else
+        vim.cmd("source %")
+    end
+end, { desc = "Source current file" })
 
 -- Map Ctrl+S in normal mode to save
 vim.keymap.set("n", "<C-s>", ":w<CR>", { desc = "Save" })
@@ -82,3 +86,14 @@ vim.keymap.set("n", "<leader>lm", "<cmd>Mason<CR>", { desc = "Open Mason" })
 vim.keymap.set("n", "<leader>gl", vim.diagnostic.goto_next, { desc = "Go to next diagnostic" })
 vim.keymap.set("n", "<leader>gL", vim.diagnostic.goto_prev, { desc = "Go to previous diagnostic" })
 vim.keymap.set("n", "<leader>ge", vim.diagnostic.open_float, { desc = "Show diagnostic" })
+
+-- Window / Split navigation
+vim.keymap.set("n", "<A-h>", "<C-w>h", { desc = "Move to left window" })
+vim.keymap.set("n", "<A-j>", "<C-w>j", { desc = "Move to window below" })
+vim.keymap.set("n", "<A-k>", "<C-w>k", { desc = "Move to window above" })
+vim.keymap.set("n", "<A-l>", "<C-w>l", { desc = "Move to right window" })
+-- Also map in terminal mode (after double-esc to leave terminal insert)
+vim.keymap.set("t", "<A-h>", "<C-\\><C-N><C-w>h", { desc = "Move to left window" })
+vim.keymap.set("t", "<A-j>", "<C-\\><C-N><C-w>j", { desc = "Move to window below" })
+vim.keymap.set("t", "<A-k>", "<C-\\><C-N><C-w>k", { desc = "Move to window above" })
+vim.keymap.set("t", "<A-l>", "<C-\\><C-N><C-w>l", { desc = "Move to right window" })

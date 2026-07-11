@@ -170,6 +170,23 @@ This document provides a simple and organized overview of all the custom keybind
 - **Selection** (`<leader>ps`): In visual mode, sends the selected code to pi with your question.
 - **Code review** (`<leader>pr`): Sends the entire file to pi for a structured review covering bugs, security, performance, style, and suggestions.
 
+### Split Window Navigation
+
+When pi is open in a side panel (`<leader>pt`), use these keys to move between windows:
+
+| Mode       | Key      | Action                    |
+|------------|----------|---------------------------|
+| Normal     | `Alt+h`  | Move to left window       |
+| Normal     | `Alt+j`  | Move to window below      |
+| Normal     | `Alt+k`  | Move to window above      |
+| Normal     | `Alt+l`  | Move to right window      |
+| Terminal   | `Alt+h`  | Move to left window       |
+| Terminal   | `Alt+j`  | Move to window below      |
+| Terminal   | `Alt+k`  | Move to window above      |
+| Terminal   | `Alt+l`  | Move to right window      |
+
+When in the pi terminal, press `Esc` twice to leave terminal mode, then use the navigation keys above.
+
 ### Configuration
 
 The integration is defined in `lua/config/pi.lua`. Key settings you can tweak:
