@@ -146,6 +146,44 @@ This document provides a simple and organized overview of all the custom keybind
 | Normal | `<S-C-u>`    | Scroll messages up (half page)            |
 | Normal | `<S-C-d>`    | Scroll messages down (half page)          |
 
+---
 
+## Pi Integration
+
+[Pi](https://pi.dev) is a terminal coding agent. This integration lets you interact with pi directly from Neovim.
+
+### Keybindings
+
+| Mode   | Keybinding   | Action                                         |
+|--------|--------------|------------------------------------------------|
+| Normal | `<leader>pt` | Toggle pi floating terminal (interactive mode) |
+| Normal | `<leader>pa` | Ask pi a question (prompts for input)          |
+| Normal | `<leader>pf` | Ask pi about current file                      |
+| Visual | `<leader>ps` | Ask pi about visual selection                  |
+| Normal | `<leader>pr` | Review/audit current file with pi              |
+
+### Usage
+
+- **Floating terminal** (`<leader>pt`): Opens an interactive pi session in a floating window. Toggle on/off.
+- **Quick ask** (`<leader>pa`): Prompts for a question and runs `pi -p` asynchronously. Output appears in a floating scratch buffer.
+- **File context** (`<leader>pf`): Sends the current buffer content along with your question to pi.
+- **Selection** (`<leader>ps`): In visual mode, sends the selected code to pi with your question.
+- **Code review** (`<leader>pr`): Sends the entire file to pi for a structured review covering bugs, security, performance, style, and suggestions.
+
+### Configuration
+
+The integration is defined in `lua/config/pi.lua`. Key settings you can tweak:
+
+```lua
+local config = {
+    pi_cmd = "pi",            -- pi command path
+    quick_args = { "-p" },     -- args for quick ask mode
+    term_width = 0.8,          -- floating terminal width (% of editor)
+    term_height = 0.8,         -- floating terminal height (% of editor)
+    border = "rounded",        -- window border style
+}
+```
+
+---
 
 Let me know if you want to modify or add descriptions for any specific keybinds!
