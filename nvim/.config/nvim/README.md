@@ -150,46 +150,20 @@ This document provides a simple and organized overview of all the custom keybind
 
 ## Pi Integration
 
-[Pi](https://pi.dev) is a terminal coding agent. This integration lets you interact with pi directly from Neovim.
+[Pi](https://pi.dev) is a terminal coding agent. Open it in a side panel beside your file.
 
-### Keybindings
-
-| Mode   | Keybinding   | Action                                         |
-|--------|--------------|------------------------------------------------|
+| Mode   | Keybinding   | Action                                        |
+|--------|--------------|-----------------------------------------------|
 | Normal | `<leader>pt` | Toggle pi side panel (vertical split beside file) |
-| Normal | `<leader>pa` | Ask pi a question (prompts for input)          |
-| Normal | `<leader>pf` | Ask pi about current file                      |
-| Visual | `<leader>ps` | Ask pi about visual selection                  |
-| Normal | `<leader>pr` | Review/audit current file with pi              |
 
-### Usage
-
-- **Side panel** (`<leader>pt`): Opens an interactive pi session in a vertical split to the right of your current file. Toggle on/off.
-- **Quick ask** (`<leader>pa`): Prompts for a question and runs `pi -p` asynchronously. Output appears in a floating scratch buffer.
-- **File context** (`<leader>pf`): Sends the current buffer content along with your question to pi.
-- **Selection** (`<leader>ps`): In visual mode, sends the selected code to pi with your question.
-- **Code review** (`<leader>pr`): Sends the entire file to pi for a structured review covering bugs, security, performance, style, and suggestions.
-
-### Split Window Navigation
-
-When pi is open in a side panel (`<leader>pt`), use these keys to move between windows:
-
-| Mode       | Key      | Action                    |
-|------------|----------|---------------------------|
-| Normal     | `Alt+h`  | Move to left window       |
-| Normal     | `Alt+j`  | Move to window below      |
-| Normal     | `Alt+k`  | Move to window above      |
-| Normal     | `Alt+l`  | Move to right window      |
-| Terminal   | `Alt+h`  | Move to left window       |
-| Terminal   | `Alt+j`  | Move to window below      |
-| Terminal   | `Alt+k`  | Move to window above      |
-| Terminal   | `Alt+l`  | Move to right window      |
-
-When in the pi terminal, press `Esc` twice to leave terminal mode, then use the navigation keys above.
+- Press `<leader>pt` to open pi in a vertical split on the right.
+- Press `<leader>pt` again to close it.
+- Use `Alt+h/l` to move between your file and the pi panel.
+- When in the pi terminal, press `Esc` twice to leave terminal mode.
 
 ### Configuration
 
-The integration is defined in `lua/config/pi.lua`. Key settings you can tweak:
+The integration is defined in `lua/config/pi.lua`.
 
 ```lua
 local config = {
