@@ -5,10 +5,10 @@ vim.g.mapleader = " "
 vim.keymap.set("v", "J", ":m '>+1<CR>gv=gv") -- Alt Up/Down in vscode
 vim.keymap.set("v", "K", ":m '<-2<CR>gv=gv")
 
-vim.keymap.set("n", "J", "mzJ`z")       -- Remap joining lines
+vim.keymap.set("n", "J", "mzJ`z") -- Remap joining lines
 vim.keymap.set("n", "<A-d>", "<C-d>zz") -- Keep cursor in place while moving up/down page
 vim.keymap.set("n", "<C-u>", "<C-u>zz")
-vim.keymap.set("n", "n", "nzzzv")       -- center screen when looping search results
+vim.keymap.set("n", "n", "nzzzv") -- center screen when looping search results
 vim.keymap.set("n", "N", "Nzzzv")
 
 -- paste and don't replace clipboard over deleted text
@@ -43,25 +43,30 @@ vim.keymap.set("n", "<leader>x", "<cmd>!chmod +x %<CR>", { silent = true })
 vim.keymap.set("n", "<leader>y", "<Plug>OSCYankOperator")
 vim.keymap.set("v", "<leader>y", "<Plug>OSCYankVisual")
 
+-- reload current buffer from disk (safe: keeps unsaved changes)
+vim.keymap.set("n", "<leader>re", "<cmd>checktime<CR>", { desc = "Reload buffer from disk" })
+-- force reload, discarding unsaved changes (same as :e!)
+vim.keymap.set("n", "<leader>r!", "<cmd>edit!<CR>", { desc = "Force reload buffer, discard changes" })
+
 -- reload without exiting vim
 vim.keymap.set("n", "<leader>rc", function()
-    for name, _ in pairs(package.loaded) do
-        if name:match("^user_config_prefix") then -- Replace with your module prefix
-            package.loaded[name] = nil
-        end
-    end
-    dofile(vim.env.MYVIMRC)
+	for name, _ in pairs(package.loaded) do
+		if name:match("^user_config_prefix") then -- Replace with your module prefix
+			package.loaded[name] = nil
+		end
+	end
+	dofile(vim.env.MYVIMRC)
 end, { desc = "Reload config" })
 
 vim.keymap.set("n", "<leader>u", vim.cmd.UndotreeToggle)
 
 -- source current file (handles both Lua and Vimscript)
 vim.keymap.set("n", "<leader><leader>", function()
-    if vim.bo.filetype == "lua" or vim.fn.expand("%:e") == "lua" then
-        dofile(vim.fn.expand("%:p"))
-    else
-        vim.cmd("source %")
-    end
+	if vim.bo.filetype == "lua" or vim.fn.expand("%:e") == "lua" then
+		dofile(vim.fn.expand("%:p"))
+	else
+		vim.cmd("source %")
+	end
 end, { desc = "Source current file" })
 
 -- Map Ctrl+S in normal mode to save

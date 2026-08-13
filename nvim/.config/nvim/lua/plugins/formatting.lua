@@ -14,6 +14,7 @@ return {
 				javascriptreact = { "prettierd", "prettier" },
 				typescript = { "prettierd", "prettier" },
 				typescriptreact = { "prettierd", "prettier" },
+				astro = { "prettierd", "prettier" },
 				php = { "php_cs_fixer" },
 				python = function(bufnr)
 					if conform.get_formatter_info("ruff_format", bufnr).available then
@@ -64,6 +65,7 @@ return {
 					or ft == "typescriptreact"
 					or ft == "jsx"
 					or ft == "tsx"
+					or ft == "astro"
 				if not is_js_ts then
 					return
 				end

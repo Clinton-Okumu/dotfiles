@@ -38,7 +38,7 @@ return {
 				"gitignore",
 				"astro",
 			},
-			auto_install = false,
+			auto_install = true,
 		})
 	end,
 }

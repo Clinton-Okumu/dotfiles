@@ -38,6 +38,7 @@ return {
                     "cssls",
                     "tailwindcss",
                     "svelte",
+                    "astro",
                 },
                 automatic_enable = true,
             })
@@ -46,98 +47,10 @@ return {
     {
         "neovim/nvim-lspconfig",
         config = function()
-            -- Enhanced diagnostic display function
-            local function show_diagnostics()
-                local bufnr = vim.api.nvim_get_current_buf()
-                local line = vim.api.nvim_win_get_cursor(0)[1] - 1
-
-                -- Get diagnostics at cursor position
-                local diagnostics = vim.diagnostic.get(bufnr, { lnum = line })
-
-                if #diagnostics > 0 then
-                    -- Show diagnostics at cursor
-                    vim.diagnostic.open_float(bufnr, {
-                        scope = "cursor",
-                        focus = false,
-                        border = "rounded",
-                    })
-                else
-                    -- No diagnostics at cursor, show notification
-                    if pcall(require, "notify") then
-                        require("notify")("No diagnostics on current line", "info", {
-                            title = "LSP Diagnostics",
-                            timeout = 2000,
-                        })
-                    else
-                        vim.notify("No diagnostics on current line", vim.log.levels.INFO)
-                    end
-                end
-            end
-
-            -- Common on_attach function
-            local on_attach = function(client, bufnr)
-                local opts = { noremap = true, silent = true, buffer = bufnr }
-
-                local function source_action(only)
-                    vim.lsp.buf.code_action({
-                        apply = true,
-                        context = { only = only, diagnostics = {} },
-                    })
-                end
-
-                -- Safe declaration function that checks server capabilities
-                local function safe_declaration()
-                    if client.server_capabilities.declarationProvider then
-                        vim.lsp.buf.declaration()
-                    else
-                        vim.lsp.buf.definition()
-                    end
-                end
-
-                vim.keymap.set("n", "gd", vim.lsp.buf.definition, opts)
-                vim.keymap.set("n", "K", vim.lsp.buf.hover, opts)
-                vim.keymap.set("n", "<leader>rn", vim.lsp.buf.rename, opts)
-                vim.keymap.set("n", "<leader>ca", vim.lsp.buf.code_action, opts)
-
-                -- Additional LSP keybinds
-                vim.keymap.set("n", "gD", safe_declaration, opts)
-                vim.keymap.set("n", "gi", vim.lsp.buf.implementation, opts)
-                vim.keymap.set("n", "go", vim.lsp.buf.type_definition, opts)
-                vim.keymap.set("n", "gr", vim.lsp.buf.references, opts)
-                vim.keymap.set("n", "gs", vim.lsp.buf.signature_help, opts)
-                vim.keymap.set("n", "gl", show_diagnostics, opts)
-                vim.keymap.set("n", "gL", function()
-                    vim.diagnostic.open_float(0, {
-                        scope = "buffer",
-                        focus = false,
-                        border = "rounded",
-                    })
-                end, opts)
-                vim.keymap.set("n", "<F2>", vim.lsp.buf.rename, opts)
-                vim.keymap.set({ "n", "x" }, "<F3>", function() vim.lsp.buf.format({ async = true }) end, opts)
-                vim.keymap.set("n", "<F4>", vim.lsp.buf.code_action, opts)
-
-                -- VSCode-ish explicit actions (manual, not on save)
-                if client.server_capabilities.codeActionProvider then
-                    vim.keymap.set("n", "<leader>li", function()
-                        source_action({ "source.organizeImports" })
-                    end, vim.tbl_extend("force", opts, { desc = "Organize imports" }))
-
-                    vim.keymap.set("n", "<leader>lf", function()
-                        source_action({ "source.fixAll" })
-                    end, vim.tbl_extend("force", opts, { desc = "Fix all" }))
-                end
-
-                -- Organize imports for TypeScript/JavaScript
-                -- Note: organize-imports-on-save disabled (VSCode-like workflow)
-
-
-                -- Svelte format on save
-                -- Note: format-on-save disabled (VSCode-like workflow)
-            end
-
-            -- Capabilities from cmp-nvim-lsp
-            local capabilities = require("cmp_nvim_lsp").default_capabilities()
+            -- Shared on_attach and capabilities from config module
+            local lsp_on_attach = require("config.lsp_on_attach")
+            local on_attach = lsp_on_attach.on_attach
+            local capabilities = lsp_on_attach.capabilities()
 
             -- Lua LS setup
             vim.lsp.config('lua_ls', {
@@ -151,10 +64,9 @@ return {
                 },
             })
 
-            -- Other LSP servers
+            -- Other LSP servers (ts_ls is handled by typescript-tools.nvim)
             local servers = {
                 "intelephense",
-                "ts_ls",
                 "eslint",
                 "gopls",
                 "pyright",
@@ -162,6 +74,7 @@ return {
                 "cssls",
                 "tailwindcss",
                 "svelte",
+                "astro",
             }
 
             for _, server in ipairs(servers) do

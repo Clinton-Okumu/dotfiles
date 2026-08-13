@@ -60,6 +60,27 @@ set.incsearch = true
 -- faster cursor hold
 set.updatetime = 50
 
+-- filetype detection for astro
+vim.filetype.add({ extension = { astro = "astro" } })
+
 -- statusline and tabline
 set.laststatus = 2
 set.showtabline = 0
+
+-- auto-reload buffers when files change outside of nvim (AI tools, git, etc.)
+set.autoread = true
+
+-- periodically check for external changes; checktime stats all buffers so
+-- throttle it to at most once per second (CursorHold fires on every updatetime)
+local last_checktime = 0
+vim.api.nvim_create_autocmd({ "FocusGained", "BufEnter", "CursorHold", "CursorHoldI" }, {
+	pattern = "*",
+	callback = function()
+		local now = os.time()
+		if vim.o.autoread and now ~= last_checktime then
+			last_checktime = now
+			vim.cmd("checktime")
+		end
+	end,
+	desc = "Reload buffers on external file changes",
+})

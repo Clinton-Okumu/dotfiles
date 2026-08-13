@@ -46,7 +46,6 @@ const PROVIDER_NAMES: Record<string, string> = {
 	nvidia: "NVIDIA NIM",
 	openai: "OpenAI",
 	"openai-codex": "OpenAI Codex",
-	opencode: "OpenCode Zen",
 	"opencode-go": "OpenCode Go",
 	openrouter: "OpenRouter",
 	together: "Together AI",
