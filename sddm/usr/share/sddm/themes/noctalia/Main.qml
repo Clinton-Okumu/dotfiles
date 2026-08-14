@@ -334,6 +334,14 @@ Rectangle {
                     color: root.mSurfaceVariant
                     radius: 12 * scaleFactor
 
+                    MouseArea {
+                        anchors.fill: parent
+                        cursorShape: Qt.IBeamCursor
+                        onClicked: {
+                            passwordBox.forceActiveFocus()
+                        }
+                    }
+
                     // Largely duplicated from the PixelOS theme: PixelDots.qml
                     Row {
                         id: symbolsWrapper
@@ -437,7 +445,7 @@ Rectangle {
                                             ctx.lineTo(cx, cy - outerRadius);
                                             ctx.closePath();
 
-                                        } else if (shapeType === 5) {
+                                        } else if (shapeType === 5) { 
                                             // 6. Pentagon
                                             var pRadius = baseSize * 0.55;
                                             var pAngle = (Math.PI * 2) / 5;
@@ -502,7 +510,7 @@ Rectangle {
                         
                         text: ""
                         echoMode: TextInput.NoEcho
-                        visible: false
+                        opacity: 0
                         font.pixelSize: 14 * scaleFactor
                         
                         focus: true
