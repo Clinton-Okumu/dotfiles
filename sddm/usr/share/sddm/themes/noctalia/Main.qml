@@ -103,8 +103,11 @@ Rectangle {
         RowLayout {
             id: headerRow
             anchors.fill: parent
-            anchors.margins: 16 * scaleFactor
-            spacing: 32 * scaleFactor
+            anchors.leftMargin: 24 * scaleFactor
+            anchors.rightMargin: 32 * scaleFactor
+            anchors.topMargin: 16 * scaleFactor
+            anchors.bottomMargin: 16 * scaleFactor
+            spacing: 20 * scaleFactor
 
             // Avatar - Perfect Circle
             Item {
@@ -287,10 +290,12 @@ Rectangle {
             // Clock
             Text {
                 text: Qt.formatTime(new Date(), "hh:mm")
-                font.pixelSize: root.fontSizeClock
+                font.pixelSize: 36 * scaleFactor
                 font.bold: true
+                font.letterSpacing: 1.0
                 color: root.mOnSurface
                 Layout.alignment: Qt.AlignVCenter
+                verticalAlignment: Text.AlignVCenter
             }
         }
     }
