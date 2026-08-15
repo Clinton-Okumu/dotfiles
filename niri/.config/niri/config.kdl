@@ -220,6 +220,14 @@ binds {
     Mod+V { toggle-window-floating; }
     Mod+W { toggle-column-tabbed-display; }
 
+    // Clipboard history (cliphist + fuzzel)
+    Mod+Shift+V {
+        spawn-sh "cliphist list | fuzzel --dmenu | cliphist decode | wl-copy"
+    }
+    Mod+Ctrl+V {
+        spawn-sh "cliphist wipe"
+    }
+
     Mod+Escape allow-inhibiting=false {
         toggle-keyboard-shortcuts-inhibit
     }
