@@ -51,6 +51,7 @@ This document provides a simple and organized overview of all the custom keybind
 |------|-----------------|---------------------------------------------------------------------------------------------|
 | `n`  | `<leader>ff`    | Find files (including hidden)                                                               |
 | `n`  | `<leader>fa`    | Find all files (including hidden & gitignored, e.g. `.env`)                                 |
+| `n`  | `<leader>fg`    | Live grep (search text inside files)                                                        |
 | `n`  | `<leader>fG`    | Find git-tracked files                                                                      |
 | `n`  | `<leader>fo`    | Open recent files                                                                           |
 | `n`  | `<leader>fq`    | Open quickfix list                                                                          |
