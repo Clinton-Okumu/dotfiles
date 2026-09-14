@@ -6,7 +6,6 @@
   "cornerRadius": 6,
   "niriLayoutRadiusOverride": 6,
   "niriLayoutBorderSize": 2,
-  "showSeconds": true,
   "customAnimationDuration": 257,
   "barElevationEnabled": false,
   "blurWallpaperOnOverview": true,
@@ -111,27 +110,7 @@
       "showOnLastDisplay": true,
       "leftWidgets": [
         {
-          "id": "launcherButton",
-          "enabled": true
-        },
-        {
-          "id": "separator",
-          "enabled": true
-        },
-        {
           "id": "workspaceSwitcher",
-          "enabled": true
-        },
-        {
-          "id": "separator",
-          "enabled": true
-        },
-        {
-          "id": "dankActions:variant_1769190742483",
-          "enabled": true
-        },
-        {
-          "id": "dankActions:variant_1769190879750",
           "enabled": true
         },
         {
@@ -167,16 +146,15 @@
           "enabled": true
         },
         {
-          "id": "diskUsage",
-          "enabled": true,
-          "mountPath": "/"
-        },
-        {
           "id": "cpuUsage",
           "enabled": true
         },
         {
           "id": "memUsage",
+          "enabled": true
+        },
+        {
+          "id": "battery",
           "enabled": true
         },
         {
