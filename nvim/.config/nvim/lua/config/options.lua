@@ -25,6 +25,7 @@ set.termguicolors = true
 set.background = "dark"
 set.signcolumn = "yes"
 set.cmdheight = 1
+set.fillchars = { eob = " " }
 
 -- cursor line
 set.cursorline = true
