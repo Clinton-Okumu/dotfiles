@@ -259,5 +259,7 @@ binds {
         spawn-sh "mkdir -p \"$HOME/Pictures/Screenshots\" && grim \"$HOME/Pictures/Screenshots/Full-$(date +%F_%H-%M-%S).png\""
     }
 
-    Mod+Shift+E { quit; }
+    // DMS Material Power Menu (Lock, Logout, Suspend, Reboot, Shutdown)
+    Mod+Shift+E { spawn "dms" "ipc" "call" "powermenu" "toggle"; }
+    Mod+Ctrl+Shift+E { quit skip-confirmation=true; }
 }

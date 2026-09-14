@@ -93,11 +93,12 @@ niri/
 | `XF86MonBrightnessUp` | Brightness +5% (DMS IPC) |
 | `XF86MonBrightnessDown` | Brightness −5% (DMS IPC) |
 
-### Misc
+### Misc & Session
 
 | Keys | Action |
 |---|---|
-| `Mod+Shift+E` | Quit niri |
+| `Mod+Shift+E` | Toggle DMS Material Power Menu (Lock, Logout, Suspend, Reboot, Shutdown) |
+| `Mod+Ctrl+Shift+E` | Force quit niri |
 
 ## Laptop & Hardware Features
 
