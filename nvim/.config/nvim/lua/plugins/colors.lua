@@ -7,9 +7,14 @@ end
 return {
 	{
 		"Mofiqul/vscode.nvim",
-		lazy = true,
-		opts = {
-			transparent = true,
-		},
+		name = "vscode",
+		lazy = false,
+		priority = 1000,
+		config = function()
+			vim.cmd.colorscheme("vscode")
+			vim.cmd("hi Directory guibg=NONE")
+			vim.cmd("hi SignColumn guibg=NONE")
+			enable_transparency()
+		end,
 	},
 }
