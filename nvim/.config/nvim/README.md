@@ -49,8 +49,9 @@ This document provides a simple and organized overview of all the custom keybind
 
 | Mode | Key             | Action                                                                                      |
 |------|-----------------|---------------------------------------------------------------------------------------------|
-| `n`  | `<leader>ff`    | Find files                                                                                  |
-| `n`  | `<leader>fg`    | Find git-tracked files                                                                      |
+| `n`  | `<leader>ff`    | Find files (including hidden)                                                               |
+| `n`  | `<leader>fa`    | Find all files (including hidden & gitignored, e.g. `.env`)                                 |
+| `n`  | `<leader>fG`    | Find git-tracked files                                                                      |
 | `n`  | `<leader>fo`    | Open recent files                                                                           |
 | `n`  | `<leader>fq`    | Open quickfix list                                                                          |
 | `n`  | `<leader>fh`    | Open help tags                                                                              |
