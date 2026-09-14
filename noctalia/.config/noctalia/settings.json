@@ -205,7 +205,7 @@
     "general": {
         "animationDisabled": false,
         "animationSpeed": 1,
-        "avatarImage": "/home/tony/.face",
+        "avatarImage": "/home/clint_okumu/.face",
         "compactLockScreen": false,
         "dimDesktop": true,
         "enableShadows": true,
@@ -272,7 +272,7 @@
         "audioCodec": "opus",
         "audioSource": "default_output",
         "colorRange": "limited",
-        "directory": "/home/tony/Videos",
+        "directory": "/home/clint_okumu/Videos",
         "frameRate": 60,
         "quality": "very_high",
         "showCursor": true,
@@ -314,17 +314,17 @@
         "tooltipsEnabled": true
     },
     "wallpaper": {
-        "defaultWallpaper": "/nix/store/06358wwarrkbh64f1m6kii5xw6nv3asd-noctalia-shell-399ae2e42f2888327025a3cc5aa02364d0e6cadb/share/noctalia-shell/Assets/Wallpaper/noctalia.png",
-        "directory": "/home/clint_okumu/dotfiles/niri/.config/walls",
+        "defaultWallpaper": "/home/clint_okumu/dotfiles/niri/wallpaper.png",
+        "directory": "/home/clint_okumu/dotfiles/niri",
         "enableMultiMonitorDirectories": false,
         "enabled": true,
         "fillColor": "#000000",
         "fillMode": "crop",
         "monitors": [
             {
-                "directory": "/home/clint_okumu/dotfiles/niri/.config/walls",
+                "directory": "/home/clint_okumu/dotfiles/niri",
                 "name": "eDP-1",
-                "wallpaper": "/home/clint_okumu/dotfiles/niri/.config/walls/wallpaper.png"
+                "wallpaper": "/home/clint_okumu/dotfiles/niri/wallpaper.png"
             }
         ],
         "overviewEnabled": true,
