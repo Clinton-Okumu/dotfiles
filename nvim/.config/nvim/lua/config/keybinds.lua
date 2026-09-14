@@ -1,13 +1,12 @@
 -- KEYBINDS
 vim.g.mapleader = " "
---vim.keymap.set("n", "<leader>cd", vim.cmd.Ex)
 
 vim.keymap.set("v", "J", ":m '>+1<CR>gv=gv") -- Alt Up/Down in vscode
 vim.keymap.set("v", "K", ":m '<-2<CR>gv=gv")
 
 vim.keymap.set("n", "J", "mzJ`z") -- Remap joining lines
-vim.keymap.set("n", "<A-d>", "<C-d>zz") -- Keep cursor in place while moving up/down page
-vim.keymap.set("n", "<C-u>", "<C-u>zz")
+vim.keymap.set("n", "<C-d>", "<C-d>zz") -- Keep cursor in place while moving down page
+vim.keymap.set("n", "<C-u>", "<C-u>zz") -- Keep cursor in place while moving up page
 vim.keymap.set("n", "n", "nzzzv") -- center screen when looping search results
 vim.keymap.set("n", "N", "Nzzzv")
 
@@ -27,14 +26,15 @@ vim.keymap.set("n", "Q", "<nop>")
 vim.keymap.set("n", "<leader>k", "<cmd>lnext<CR>zz")
 vim.keymap.set("n", "<leader>j", "<cmd>lprev<CR>zz")
 
--- getting Alex off my back :)
+-- docblocks generator
 vim.keymap.set("n", "<leader>dg", "<cmd>DogeGenerate<cr>")
 
 -- lint / format php files for LC
 vim.keymap.set("n", "<leader>cc", "<cmd>!php-cs-fixer fix % --using-cache=no<cr>")
 
 -- Replace all instances of whatever is under cursor (on line)
-vim.keymap.set("n", "<leader>sr", [[:s/\<<C-r><C-w>\>//gI<Left><Left><Left>]], { desc = "Substitute word" })
+-- Note: <leader>sw used so <leader>s (Flash jump) remains instantaneous
+vim.keymap.set("n", "<leader>sw", [[:s/\<<C-r><C-w>\>//gI<Left><Left><Left>]], { desc = "Substitute word" })
 
 -- make file executable
 vim.keymap.set("n", "<leader>x", "<cmd>!chmod +x %<CR>", { silent = true })
@@ -51,7 +51,7 @@ vim.keymap.set("n", "<leader>r!", "<cmd>edit!<CR>", { desc = "Force reload buffe
 -- reload without exiting vim
 vim.keymap.set("n", "<leader>rc", function()
 	for name, _ in pairs(package.loaded) do
-		if name:match("^user_config_prefix") then -- Replace with your module prefix
+		if name:match("^config") or name:match("^plugins") then
 			package.loaded[name] = nil
 		end
 	end
@@ -75,13 +75,13 @@ vim.keymap.set("n", "<C-s>", ":w<CR>", { desc = "Save" })
 -- Map Ctrl+S in insert mode to save (exits insert mode first)
 vim.keymap.set("i", "<C-s>", "<Esc>:w<CR>", { desc = "Save" })
 
--- Copy the contents of a whole file using ctrl+c
+-- Copy the contents of a whole file using ctrl+c in normal mode
 vim.keymap.set("n", "<C-c>", ":%y+<CR>", { desc = "Copy whole file" })
 
--- delete contents of a whole file using ctrl+d
-vim.keymap.set("n", "<C-d>", ":%d<CR>", { desc = "Delete whole file" })
+-- Delete contents of a whole file safely via <leader>da
+vim.keymap.set("n", "<leader>da", ":%d<CR>", { desc = "Delete whole file" })
 
---lsp restart
+-- LSP restart
 vim.keymap.set("n", "<leader>lr", "<cmd>LspRestart<CR>", { desc = "Restart LSP" })
 
 -- Mason
@@ -97,6 +97,7 @@ vim.keymap.set("n", "<A-h>", "<C-w>h", { desc = "Move to left window" })
 vim.keymap.set("n", "<A-j>", "<C-w>j", { desc = "Move to window below" })
 vim.keymap.set("n", "<A-k>", "<C-w>k", { desc = "Move to window above" })
 vim.keymap.set("n", "<A-l>", "<C-w>l", { desc = "Move to right window" })
+
 -- Also map in terminal mode (after double-esc to leave terminal insert)
 vim.keymap.set("t", "<A-h>", "<C-\\><C-N><C-w>h", { desc = "Move to left window" })
 vim.keymap.set("t", "<A-j>", "<C-\\><C-N><C-w>j", { desc = "Move to window below" })

@@ -96,7 +96,10 @@ This document provides a simple and organized overview of all the custom keybind
 | Mode | Key             | Action                                                                                      |
 |------|-----------------|---------------------------------------------------------------------------------------------|
 | `n`  | `<leader>dg`    | Run `DogeGenerate` (comment documentation generation)                                       |
-| `n`  | `<leader>s`     | Replace all instances of the word under the cursor on the current line                      |
+| `n`  | `<leader>s`     | Flash jump (instant 2-char jump)                                                            |
+| `n`  | `<leader>sw`    | Replace all instances of the word under the cursor on the current line                      |
+| `n`  | `<leader>da`    | Delete whole file contents safely                                                           |
+| `n`  | `<leader>ft`    | Toggle floating terminal                                                                    |
 
 ---
 ### CodeCompanion configs

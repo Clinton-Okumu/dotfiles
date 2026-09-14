@@ -2,7 +2,9 @@ return {
 	{
 		"RRethy/base16-nvim",
 		priority = 1000,
+		lazy = false,
 		config = function()
+			vim.g.colors_name = "base16-dank"
 			require('base16-colorscheme').setup({
 				base00 = '#181825',
 				base01 = '#181825',
