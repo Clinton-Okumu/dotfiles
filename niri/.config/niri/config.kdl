@@ -17,9 +17,6 @@ include "dms/windowrules.kdl"
 // Environment
 // -----------------------------
 environment {
-    GTK_IM_MODULE "ibus"
-    QT_IM_MODULE "ibus"
-    XMODIFIERS "@im=ibus"
     ZED_DEVICE_ID "0x0416"
 }
 
@@ -105,9 +102,6 @@ overview {
 
 // Idle & power management
 spawn-at-startup "hypridle"
-
-// IBus input method for Wayland
-spawn-at-startup "ibus-daemon" "-drxR"
 
 // -----------------------------
 // Animations
