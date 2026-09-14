@@ -88,7 +88,7 @@
     }
   },
   "fontFamily": "JetBrainsMono Nerd Font Mono",
-  "monoFontFamily": "JetBrains Mono SemiBold",
+  "monoFontFamily": "JetBrainsMono Nerd Font Mono",
   "fontWeight": 700,
   "fontScale": 1.11,
   "matugenTemplateNeovim": true,
