@@ -1,8 +1,17 @@
 // =====================================================
-// niri config (1080p laptop, corrected & validated)
+// niri config (1080p laptop, Dank Material Shell integrated)
 // =====================================================
 
 prefer-no-csd
+
+// -----------------------------
+// DMS Includes
+// -----------------------------
+include "dms/colors.kdl"
+include "dms/layout.kdl"
+include "dms/alttab.kdl"
+include "dms/wpblur.kdl"
+include "dms/windowrules.kdl"
 
 // -----------------------------
 // Environment
@@ -26,7 +35,10 @@ input {
 
     touchpad {
         tap
+        dwt
         natural-scroll
+        accel-speed 0.2
+        scroll-method "two-finger"
     }
 
     mouse {
@@ -41,6 +53,13 @@ input {
 }
 
 // -----------------------------
+// Hardware & Switch Events
+// -----------------------------
+switch-events {
+    lid-close { spawn "swaylock"; }
+}
+
+// -----------------------------
 // Output
 // -----------------------------
 output "eDP-1" {
@@ -50,13 +69,10 @@ output "eDP-1" {
 }
 
 // -----------------------------
-// Layout
+// Layout (Gaps, borders & dynamic colors managed via dms/*.kdl)
 // -----------------------------
 layout {
-    gaps 5
     center-focused-column "never"
-
-    background-color "#1e1e2e"
 
     preset-column-widths {
         proportion 0.33333
@@ -68,22 +84,10 @@ layout {
         proportion 0.5
     }
 
-    focus-ring {
-        width 1.5
-        active-color "#cba6f7"
-        inactive-color "#6c7086"
-    }
-
-    border {
-        off
-    }
-
     shadow {
-        // on
         softness 30
         spread 5
         offset x=0 y=5
-        color "#0007"
     }
 }
 
@@ -97,10 +101,10 @@ overview {
 // -----------------------------
 // Startup
 // -----------------------------
-// DMS runs via systemd user service (dms.service)
-spawn-at-startup "swaybg" "-i" "/home/clint_okumu/dotfiles/niri/wallpaper.png"
+// DMS handles wallpaper, shell UI & notifications via systemd user service (dms.service)
 
-spawn-at-startup "~/.config/dunst/dunst.sh"
+// Idle & power management
+spawn-at-startup "hypridle"
 
 // IBus input method for Wayland
 spawn-at-startup "ibus-daemon" "-drxR"
@@ -127,11 +131,6 @@ window-rule {
     match app-id=r#"(firefox|org\.mozilla\.firefox)$"#
     open-on-workspace "b"
     open-maximized true
-}
-
-window-rule {
-    geometry-corner-radius 4
-    clip-to-geometry true
 }
 
 // Kitty (herdr host): rounded corners + blur
@@ -170,34 +169,40 @@ hotkey-overlay {}
 binds {
     Mod+Shift+Slash { show-hotkey-overlay; }
 
+    // Launchers & DMS Shell controls
+    Mod+D { spawn "dms" "ipc" "call" "spotlight" "toggle"; }
+    Mod+Shift+D { spawn "fuzzel"; }
+    Mod+N { spawn "dms" "ipc" "call" "notifications" "toggle"; }
+    Mod+C { spawn "dms" "ipc" "call" "control-center" "toggle"; }
     Mod+T { spawn "kitty"; }
     Mod+B { spawn "helium"; }
-    Mod+D { spawn "fuzzel"; }
     Super+Alt+L { spawn "swaylock"; }
 
+    // Hardware & Media Controls (via DMS IPC for native Material OSDs)
     XF86AudioRaiseVolume allow-when-locked=true {
-        spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1+"
+        spawn "dms" "ipc" "call" "audio" "increment" "5";
     }
     XF86AudioLowerVolume allow-when-locked=true {
-        spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1-"
+        spawn "dms" "ipc" "call" "audio" "decrement" "5";
     }
     XF86AudioMute allow-when-locked=true {
-        spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+        spawn "dms" "ipc" "call" "audio" "mute";
     }
     XF86AudioMicMute allow-when-locked=true {
-        spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"
+        spawn "dms" "ipc" "call" "audio" "micmute";
     }
 
     XF86MonBrightnessUp allow-when-locked=true {
-        spawn "brightnessctl" "--class=backlight" "set" "+10%"
+        spawn "dms" "ipc" "call" "brightness" "increment" "5" "backlight:intel_backlight";
     }
     XF86MonBrightnessDown allow-when-locked=true {
-        spawn "brightnessctl" "--class=backlight" "set" "10%-"
+        spawn "dms" "ipc" "call" "brightness" "decrement" "5" "backlight:intel_backlight";
     }
 
     Mod+O repeat=false { toggle-overview; }
     Mod+Q repeat=false { close-window; }
 
+    // Navigation (Vim-style)
     Mod+H { focus-column-left; }
     Mod+J { focus-window-down; }
     Mod+K { focus-window-up; }
@@ -221,8 +226,11 @@ binds {
     Mod+V { toggle-window-floating; }
     Mod+W { toggle-column-tabbed-display; }
 
-    // Clipboard history (cliphist + fuzzel)
+    // Clipboard history (DMS native clipboard picker + fuzzel fallback)
     Mod+Shift+V {
+        spawn "dms" "ipc" "call" "clipboard" "toggle";
+    }
+    Mod+Ctrl+Shift+V {
         spawn-sh "cliphist list | fuzzel --dmenu | cliphist decode | wl-copy"
     }
     Mod+Ctrl+V {
@@ -234,8 +242,7 @@ binds {
     }
 
     // -----------------------------
-    // Screenshots (intentional)
-    // Requires: grim, slurp, wl-clipboard
+    // Screenshots
     // -----------------------------
 
     // Area → FILE ONLY
