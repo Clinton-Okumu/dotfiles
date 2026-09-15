@@ -84,7 +84,7 @@ previewers = [
 
 [opener]
 edit = [
-	{ run = 'vim "$@"', block = true, desc = "Edit" },
+	{ run = '${EDITOR:-nvim} "$@"', block = true, desc = "Edit" },
 ]
 
 [open]
