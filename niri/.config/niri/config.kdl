@@ -128,9 +128,9 @@ window-rule {
     open-maximized true
 }
 
-// Kitty (herdr host): rounded corners + blur
+// Foot & Kitty: rounded corners + blur
 window-rule {
-    match app-id="^kitty$"
+    match app-id=r#"^(foot|footclient|kitty)$"#
     geometry-corner-radius 10
     clip-to-geometry true
     background-effect {
@@ -169,7 +169,7 @@ binds {
     Mod+Shift+D { spawn "fuzzel"; }
     Mod+N { spawn "dms" "ipc" "call" "notifications" "toggle"; }
     Mod+C { spawn "dms" "ipc" "call" "control-center" "toggle"; }
-    Mod+T { spawn "kitty"; }
+    Mod+T { spawn "foot"; }
     Mod+B { spawn "helium"; }
     Super+Alt+L { spawn "dms" "ipc" "call" "lock" "lock"; }
 

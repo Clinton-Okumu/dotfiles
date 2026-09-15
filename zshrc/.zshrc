@@ -29,10 +29,12 @@ export PATH=$PATH:/usr/local/go/bin:$GOBIN
 export PATH="$HOME/.local/bin:$HOME/.cargo/bin:$PATH:/home/clint_okumu/.opencode/bin"
 
 # ========================
-# Editor
+# Editor & Terminal
 # ========================
 export EDITOR="nvim"
 export SUDO_EDITOR="$EDITOR"
+export TERMINAL="foot"
+export TERMINAL_PROG="foot"
 
 # Force Zed to use the Intel GPU instead of buggy NVK (Nouveau Vulkan) on Quadro
 export ZED_DEVICE_ID=0x0416
