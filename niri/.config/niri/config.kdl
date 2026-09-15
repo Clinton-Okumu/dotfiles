@@ -53,7 +53,7 @@ input {
 // Hardware & Switch Events
 // -----------------------------
 switch-events {
-    lid-close { spawn "swaylock"; }
+    lid-close { spawn "dms" "ipc" "call" "lock" "lock"; }
 }
 
 // -----------------------------
@@ -170,7 +170,7 @@ binds {
     Mod+C { spawn "dms" "ipc" "call" "control-center" "toggle"; }
     Mod+T { spawn "kitty"; }
     Mod+B { spawn "helium"; }
-    Super+Alt+L { spawn "swaylock"; }
+    Super+Alt+L { spawn "dms" "ipc" "call" "lock" "lock"; }
 
     // Hardware & Media Controls (via DMS IPC for native Material OSDs)
     XF86AudioRaiseVolume allow-when-locked=true {

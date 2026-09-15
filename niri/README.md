@@ -33,7 +33,7 @@ niri/
 | `Mod+N` | Toggle DMS Notification Center |
 | `Mod+T` | Spawn kitty (terminal) |
 | `Mod+B` | Spawn helium |
-| `Super+Alt+L` | Lock screen (swaylock) |
+| `Super+Alt+L` | Lock screen (DMS Material Lock) |
 | `Mod+Shift+Slash` | Show hotkey overlay |
 | `Mod+Escape` | Toggle keyboard shortcuts inhibit |
 
@@ -102,7 +102,7 @@ niri/
 
 ## Laptop & Hardware Features
 
-- **Lid Switch Event:** Closes lid → triggers screen lock (`swaylock`).
+- **Lid Switch Event:** Closes lid → triggers screen lock (DMS Material Lock).
 - **Power & Idle Management:** Spawns `hypridle` to manage display dimming, locking, DPMS, and battery thresholds.
 - **Startup Apps:** `dms.service` (UI shell, wallpaper rendering, notifications & bar), `hypridle` (idle daemon).
 - **Workspaces:** `a`, `b`, `c`. Firefox is pinned to workspace `b` and opens maximized; Firefox Picture-in-Picture opens floating.
