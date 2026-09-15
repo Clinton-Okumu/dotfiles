@@ -1,6 +1,8 @@
+[general]
 import = [
     "~/.config/alacritty/dank-theme.toml"
 ]
+
 
 [env]
 TERM = "xterm-256color"
