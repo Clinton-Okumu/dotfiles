@@ -18,6 +18,7 @@ include "dms/windowrules.kdl"
 // -----------------------------
 environment {
     ZED_DEVICE_ID "0x0416"
+    XDG_MENU_PREFIX "plasma-"
 }
 
 // -----------------------------
