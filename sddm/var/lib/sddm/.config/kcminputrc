@@ -1,0 +1,9 @@
+[Mouse]
+MouseButtonMapping=LeftHanded
+leftHanded=true
+
+[Libinput][12625][8224][YICHIP Wireless Device Mouse]
+LeftHanded=true
+NaturalScroll=false
+PointerAcceleration=0.600
+ScrollFactor=5

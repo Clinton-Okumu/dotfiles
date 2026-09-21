@@ -103,6 +103,7 @@ overview {
 
 // Idle & power management
 spawn-at-startup "hypridle"
+spawn-at-startup "bluetoothctl" "power" "off"
 
 // -----------------------------
 // Animations

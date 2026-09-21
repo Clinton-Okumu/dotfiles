@@ -2,6 +2,14 @@
   "currentThemeName": "custom",
   "currentThemeCategory": "registry",
   "customThemeFile": "/home/clint_okumu/.config/DankMaterialShell/themes/catppuccin/theme.json",
+  "registryThemeVariants": {
+    "catppuccin": {
+      "dark": {
+        "flavor": "mocha",
+        "accent": "mauve"
+      }
+    }
+  },
   "widgetBackgroundColor": "sc",
   "cornerRadius": 6,
   "niriLayoutRadiusOverride": 6,
