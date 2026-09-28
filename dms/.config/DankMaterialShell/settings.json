@@ -78,7 +78,7 @@
   "spotlightModalViewMode": "grid",
   "appLauncherGridColumns": 5,
   "useAutoLocation": true,
-  "networkPreference": "ethernet",
+  "networkPreference": "wifi",
   "cursorSettings": {
     "theme": "System Default",
     "size": 24,

@@ -167,7 +167,15 @@ source ~/.zsh/zsh-autosuggestions/zsh-autosuggestions.zsh
 # Optional: change suggestion color
 ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=8'
 
-export PATH="$HOME/bin:$PATH"
+# Cursor shape: steady bar / caret
+if [[ -t 1 ]]; then
+    echo -ne '\e[6 q'
+    autoload -Uz add-zsh-hook
+    _set_cursor_caret() {
+        echo -ne '\e[6 q'
+    }
+    add-zsh-hook precmd _set_cursor_caret
+fi
 
 # binding
 bindkey '^P' up-history
