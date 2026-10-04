@@ -24,7 +24,6 @@ return {
 					end
 				end,
 				sql = { "sqlfluff" },
-				["*"] = { "codespell" },
 				["_"] = { "trim_whitespace" },
 			},
 			-- Format on save for all supported languages

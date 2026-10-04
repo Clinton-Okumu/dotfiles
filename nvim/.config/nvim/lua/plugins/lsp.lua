@@ -30,17 +30,19 @@ return {
                 ensure_installed = {
                     "lua_ls",
                     "intelephense",
-                    "ts_ls",
                     "eslint",
                     "gopls",
                     "pyright",
+                    "ruff",
                     "html",
                     "cssls",
                     "tailwindcss",
                     "svelte",
                     "astro",
                 },
-                automatic_enable = true,
+                automatic_enable = {
+                    exclude = { "ts_ls" },
+                },
             })
         end,
     },
@@ -53,7 +55,7 @@ return {
             local capabilities = lsp_on_attach.capabilities()
 
             -- Lua LS setup
-            vim.lsp.config('lua_ls', {
+            vim.lsp.config("lua_ls", {
                 on_attach = on_attach,
                 capabilities = capabilities,
                 settings = {
@@ -64,15 +66,99 @@ return {
                 },
             })
 
-            -- Other LSP servers (ts_ls is handled by typescript-tools.nvim)
+            -- Go setup with staticcheck, gofumpt, and rich analyses
+            vim.lsp.config("gopls", {
+                on_attach = on_attach,
+                capabilities = capabilities,
+                settings = {
+                    gopls = {
+                        analyses = {
+                            unusedparams = true,
+                            shadow = true,
+                            nilness = true,
+                            unusedwrite = true,
+                            useany = true,
+                        },
+                        staticcheck = true,
+                        gofumpt = true,
+                        hints = {
+                            assignVariableTypes = true,
+                            compositeLiteralFields = true,
+                            compositeLiteralTypes = true,
+                            constantValues = true,
+                            functionTypeParameters = true,
+                            parameterNames = true,
+                            rangeVariableTypes = true,
+                        },
+                    },
+                },
+            })
+
+            -- Python: Pyright for typing + Ruff for ultra-fast linting & actions
+            vim.lsp.config("pyright", {
+                on_attach = on_attach,
+                capabilities = capabilities,
+                settings = {
+                    python = {
+                        analysis = {
+                            autoSearchPaths = true,
+                            useLibraryCodeForTypes = true,
+                            diagnosticMode = "workspace",
+                        },
+                    },
+                },
+            })
+
+            vim.lsp.config("ruff", {
+                on_attach = function(client, bufnr)
+                    -- Disable hover in favor of Pyright
+                    client.server_capabilities.hoverProvider = false
+                    on_attach(client, bufnr)
+                end,
+                capabilities = capabilities,
+            })
+
+            -- PHP: Intelephense with PHP 8.4 runtime stubs
+            vim.lsp.config("intelephense", {
+                on_attach = on_attach,
+                capabilities = capabilities,
+                settings = {
+                    intelephense = {
+                        files = {
+                            maxSize = 5000000,
+                        },
+                        environment = {
+                            phpVersion = "8.4",
+                        },
+                        stubs = {
+                            "apache", "bcmath", "bz2", "calendar", "Core", "curl", "date",
+                            "dba", "dom", "enchant", "fileinfo", "filter", "ftp", "gd",
+                            "gettext", "hash", "iconv", "imap", "intl", "json", "ldap",
+                            "libxml", "mbstring", "mcrypt", "mysql", "mysqli", "password",
+                            "pcntl", "pcre", "PDO", "pdo_mysql", "Phar", "readline", "regex",
+                            "session", "SimpleXML", "soap", "sockets", "sodium", "standard",
+                            "superglobals", "tokenizer", "xml", "xdebug", "xmlreader",
+                            "xmlwriter", "yaml", "zip", "zlib", "wordpress",
+                        },
+                    },
+                },
+            })
+
+            -- Tailwind CSS with web template extensions
+            vim.lsp.config("tailwindcss", {
+                on_attach = on_attach,
+                capabilities = capabilities,
+                filetypes = {
+                    "html", "css", "scss", "javascript", "javascriptreact",
+                    "typescript", "typescriptreact", "astro", "svelte", "vue",
+                },
+            })
+
+            -- Other LSP servers (ts_ls handled by typescript-tools.nvim)
             local servers = {
-                "intelephense",
                 "eslint",
-                "gopls",
-                "pyright",
                 "html",
                 "cssls",
-                "tailwindcss",
                 "svelte",
                 "astro",
             }
@@ -83,6 +169,21 @@ return {
                     capabilities = capabilities,
                 })
             end
+
+            -- Enable configured LSP servers (ts_ls is handled exclusively by typescript-tools.nvim)
+            vim.lsp.enable({
+                "lua_ls",
+                "gopls",
+                "pyright",
+                "ruff",
+                "intelephense",
+                "tailwindcss",
+                "eslint",
+                "html",
+                "cssls",
+                "svelte",
+                "astro",
+            })
         end,
     },
     "hrsh7th/cmp-nvim-lsp", -- for capabilities

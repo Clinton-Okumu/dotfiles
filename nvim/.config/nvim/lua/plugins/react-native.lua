@@ -26,7 +26,7 @@ return {
 			if not root then
 				return
 			end
-			vim.cmd("belowright split | terminal")
+			vim.cmd("belowright new")
 			local bufh = vim.api.nvim_get_current_buf()
 			vim.fn.termopen(cmd, {
 				cwd = root,

@@ -90,6 +90,26 @@ This document provides a simple and organized overview of all the custom keybind
 | `n`       | `<F2>`     | Rename symbol                                                                               |
 | `n`, `x`  | `<F3>`     | Format code asynchronously                                                                 |
 | `n`       | `<F4>`     | Show code actions                                                                           |
+| `n`       | `[d`       | Jump to previous diagnostic                                                                 |
+| `n`       | `]d`       | Jump to next diagnostic                                                                     |
+| `n`       | `<leader>th` | Toggle inlay hints (types & parameter names)                                              |
+
+---
+
+## Treesitter Textobjects
+
+| Mode    | Key     | Action                                                                                      |
+|---------|---------|---------------------------------------------------------------------------------------------|
+| `o`, `x`| `af`    | Select around function                                                                      |
+| `o`, `x`| `if`    | Select inside function                                                                      |
+| `o`, `x`| `ac`    | Select around class / struct                                                                |
+| `o`, `x`| `ic`    | Select inside class / struct                                                                |
+| `o`, `x`| `aa`    | Select around argument / parameter                                                          |
+| `o`, `x`| `ia`    | Select inside argument / parameter                                                          |
+| `n`     | `]m`    | Jump to start of next function / method                                                     |
+| `n`     | `[m`    | Jump to start of previous function / method                                                 |
+| `n`     | `]M`    | Jump to end of next function / method                                                       |
+| `n`     | `[M`    | Jump to end of previous function / method                                                   |
 
 ---
 
