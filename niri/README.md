@@ -31,7 +31,7 @@ niri/
 | `Mod+Shift+D` | Spawn fuzzel (fallback launcher) |
 | `Mod+C` | Toggle DMS Control Center |
 | `Mod+N` | Toggle DMS Notification Center |
-| `Mod+T` | Spawn foot (terminal) |
+| `Mod+T` | Spawn kitty (terminal) |
 | `Mod+B` | Spawn helium |
 | `Super+Alt+L` | Lock screen (DMS Material Lock) |
 | `Mod+Shift+Slash` | Show hotkey overlay |

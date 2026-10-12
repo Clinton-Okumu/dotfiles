@@ -13,7 +13,6 @@ Personal dotfiles for a customized, productive development setup on a Wayland-ba
 | `backgrounds/` | Wallpaper assets and backgrounds. |
 | `dms/`         | [Dank Material Shell](https://github.com/AvengeMedia/DankMaterialShell) (DMS) configuration and widgets. |
 | `dunst/`       | Notification daemon configuration. |
-| `foot/`        | [Foot](https://codeberg.org/dnkl/foot) terminal emulator configuration and Dank/Catppuccin theme. |
 | `fuzzel/`      | [Fuzzel](https://codeberg.org/dnkl/fuzzel) Wayland application launcher. |
 | `herdr/`       | AI agent workspace manager & terminal multiplexer — [herdr](https://github.com/nicbn/herdr). |
 | `kitty/`       | [Kitty](https://sw.kovidgoyal.net/kitty/) GPU-accelerated terminal emulator configuration. |
@@ -32,7 +31,7 @@ Personal dotfiles for a customized, productive development setup on a Wayland-ba
 
 ## 🧩 Features
 
-- **Wayland-native Environment**: Niri + Dank Material Shell + Foot + Fuzzel
+- **Wayland-native Environment**: Niri + Dank Material Shell + Kitty + Fuzzel
 - **Themed UI**: Consistent Catppuccin Mocha / Material visual design with background blur
 - **Neovim & AI Tooling**: Configured with LSP, Pi agent, and Herdr
 - **Fast Shell & Multiplexer**: Zsh + Starship + tmux + Yazi

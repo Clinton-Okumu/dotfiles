@@ -33,8 +33,8 @@ export PATH="$HOME/.local/bin:$HOME/.cargo/bin:$PATH:/home/clint_okumu/.opencode
 # ========================
 export EDITOR="nvim"
 export SUDO_EDITOR="$EDITOR"
-export TERMINAL="foot"
-export TERMINAL_PROG="foot"
+export TERMINAL="kitty"
+export TERMINAL_PROG="kitty"
 
 # Force Zed to use the Intel GPU instead of buggy NVK (Nouveau Vulkan) on Quadro
 export ZED_DEVICE_ID=0x0416
@@ -96,6 +96,7 @@ alias vim="nvim"
 alias c="clear"
 alias oc="opencode"
 alias update="sudo dnf upgrade && flatpak update -y"
+alias agya="agy --dangerously-skip-permissions"
 
 # ========================
 # zoxide

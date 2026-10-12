@@ -14,8 +14,9 @@
   "cornerRadius": 6,
   "niriLayoutRadiusOverride": 6,
   "niriLayoutBorderSize": 2,
+  "mouseAccelSpeed": 0.4,
+  "mouseLeftHanded": true,
   "customAnimationDuration": 257,
-  "barElevationEnabled": false,
   "blurWallpaperOnOverview": true,
   "controlCenterShowMicPercent": true,
   "controlCenterWidgets": [
@@ -141,6 +142,10 @@
           "enabled": true
         },
         {
+          "id": "separator",
+          "enabled": true
+        },
+        {
           "id": "clock",
           "enabled": true
         },
@@ -175,6 +180,10 @@
           "enabled": true
         },
         {
+          "id": "separator",
+          "enabled": true
+        },
+        {
           "id": "notificationButton",
           "enabled": true
         },
@@ -184,18 +193,18 @@
         }
       ],
       "spacing": 12,
-      "innerPadding": 0,
-      "bottomGap": 0,
-      "transparency": 1,
-      "widgetTransparency": 1,
+      "innerPadding": 4,
+      "bottomGap": 8,
+      "transparency": 0.88,
+      "widgetTransparency": 0.92,
       "squareCorners": false,
       "noBackground": false,
       "gothCornersEnabled": false,
       "gothCornerRadiusOverride": false,
       "gothCornerRadiusValue": 12,
-      "borderEnabled": false,
-      "borderColor": "surfaceText",
-      "borderOpacity": 1,
+      "borderEnabled": true,
+      "borderColor": "primary",
+      "borderOpacity": 0.25,
       "borderThickness": 1,
       "widgetOutlineEnabled": false,
       "widgetOutlineColor": "primary",
@@ -213,8 +222,8 @@
       "scrollEnabled": true,
       "scrollXBehavior": "column",
       "scrollYBehavior": "workspace",
-      "shadowIntensity": 0,
-      "shadowOpacity": 60,
+      "shadowIntensity": 1,
+      "shadowOpacity": 40,
       "shadowColorMode": "text",
       "shadowCustomColor": "#000000"
     }
@@ -248,6 +257,15 @@
   "builtInPluginSettings": {
     "dms_settings_search": {
       "trigger": "?"
+    },
+    "dms_clipboard_search": {
+      "trigger": "cb"
+    },
+    "dms_power": {
+      "trigger": "pw"
+    },
+    "dms_qr_generator": {
+      "trigger": "qrg"
     }
   },
   "configVersion": 18
