@@ -17,6 +17,7 @@
   "mouseAccelSpeed": 0.4,
   "mouseLeftHanded": true,
   "customAnimationDuration": 257,
+  "barElevationEnabled": false,
   "blurWallpaperOnOverview": true,
   "controlCenterShowMicPercent": true,
   "controlCenterWidgets": [
@@ -142,10 +143,6 @@
           "enabled": true
         },
         {
-          "id": "separator",
-          "enabled": true
-        },
-        {
           "id": "clock",
           "enabled": true
         },
@@ -180,10 +177,6 @@
           "enabled": true
         },
         {
-          "id": "separator",
-          "enabled": true
-        },
-        {
           "id": "notificationButton",
           "enabled": true
         },
@@ -193,18 +186,18 @@
         }
       ],
       "spacing": 12,
-      "innerPadding": 4,
-      "bottomGap": 8,
-      "transparency": 0.88,
-      "widgetTransparency": 0.92,
+      "innerPadding": 0,
+      "bottomGap": 0,
+      "transparency": 1,
+      "widgetTransparency": 1,
       "squareCorners": false,
       "noBackground": false,
       "gothCornersEnabled": false,
       "gothCornerRadiusOverride": false,
       "gothCornerRadiusValue": 12,
-      "borderEnabled": true,
-      "borderColor": "primary",
-      "borderOpacity": 0.25,
+      "borderEnabled": false,
+      "borderColor": "surfaceText",
+      "borderOpacity": 1,
       "borderThickness": 1,
       "widgetOutlineEnabled": false,
       "widgetOutlineColor": "primary",
@@ -222,8 +215,8 @@
       "scrollEnabled": true,
       "scrollXBehavior": "column",
       "scrollYBehavior": "workspace",
-      "shadowIntensity": 1,
-      "shadowOpacity": 40,
+      "shadowIntensity": 0,
+      "shadowOpacity": 60,
       "shadowColorMode": "text",
       "shadowCustomColor": "#000000"
     }
