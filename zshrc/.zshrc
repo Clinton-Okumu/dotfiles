@@ -96,7 +96,7 @@ alias vim="nvim"
 alias c="clear"
 alias oc="opencode"
 alias update="sudo dnf upgrade && flatpak update -y"
-alias agya="agy --dangerously-skip-permissions"
+alias agy-auto="agy --dangerously-skip-permissions"
 
 # ========================
 # zoxide
