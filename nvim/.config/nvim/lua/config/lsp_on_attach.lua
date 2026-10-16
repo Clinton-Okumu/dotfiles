@@ -38,7 +38,7 @@ function M.on_attach(client, bufnr)
 	end
 
 	local function safe_declaration()
-		if client.server_capabilities.declarationProvider then
+		if client:supports_method("textDocument/declaration") then
 			vim.lsp.buf.declaration()
 		else
 			vim.lsp.buf.definition()
@@ -68,16 +68,20 @@ function M.on_attach(client, bufnr)
 		vim.lsp.buf.format({ async = true })
 	end, opts)
 	vim.keymap.set("n", "<F4>", vim.lsp.buf.code_action, opts)
-	vim.keymap.set("n", "[d", vim.diagnostic.goto_prev, vim.tbl_extend("force", opts, { desc = "Previous diagnostic" }))
-	vim.keymap.set("n", "]d", vim.diagnostic.goto_next, vim.tbl_extend("force", opts, { desc = "Next diagnostic" }))
+	vim.keymap.set("n", "[d", function()
+		vim.diagnostic.jump({ count = -1, float = true })
+	end, vim.tbl_extend("force", opts, { desc = "Previous diagnostic" }))
+	vim.keymap.set("n", "]d", function()
+		vim.diagnostic.jump({ count = 1, float = true })
+	end, vim.tbl_extend("force", opts, { desc = "Next diagnostic" }))
 
-	if client.server_capabilities.inlayHintProvider and vim.lsp.inlay_hint then
+	if client:supports_method("textDocument/inlayHint") and vim.lsp.inlay_hint then
 		vim.keymap.set("n", "<leader>th", function()
 			vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled({ bufnr = bufnr }), { bufnr = bufnr })
 		end, vim.tbl_extend("force", opts, { desc = "Toggle inlay hints" }))
 	end
 
-	if client.server_capabilities.codeActionProvider then
+	if client:supports_method("textDocument/codeAction") then
 		vim.keymap.set("n", "<leader>li", function()
 			source_action({ "source.organizeImports" })
 		end, vim.tbl_extend("force", opts, { desc = "Organize imports" }))

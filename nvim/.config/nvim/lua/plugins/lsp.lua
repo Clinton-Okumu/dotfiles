@@ -31,9 +31,15 @@ return {
                     "lua_ls",
                     "intelephense",
                     "eslint",
+                    "oxlint",
                     "gopls",
                     "pyright",
                     "ruff",
+                    "rust_analyzer",
+                    "bashls",
+                    "jsonls",
+                    "yamlls",
+                    "taplo",
                     "html",
                     "cssls",
                     "tailwindcss",
@@ -154,9 +160,30 @@ return {
                 },
             })
 
+            -- Rust Analyzer
+            vim.lsp.config("rust_analyzer", {
+                on_attach = on_attach,
+                capabilities = capabilities,
+                settings = {
+                    ["rust-analyzer"] = {
+                        cargo = {
+                            allFeatures = true,
+                        },
+                        checkOnSave = {
+                            command = "clippy",
+                        },
+                    },
+                },
+            })
+
             -- Other LSP servers (ts_ls handled by typescript-tools.nvim)
             local servers = {
                 "eslint",
+                "oxlint",
+                "bashls",
+                "jsonls",
+                "yamlls",
+                "taplo",
                 "html",
                 "cssls",
                 "svelte",
@@ -176,9 +203,15 @@ return {
                 "gopls",
                 "pyright",
                 "ruff",
+                "rust_analyzer",
                 "intelephense",
                 "tailwindcss",
                 "eslint",
+                "oxlint",
+                "bashls",
+                "jsonls",
+                "yamlls",
+                "taplo",
                 "html",
                 "cssls",
                 "svelte",

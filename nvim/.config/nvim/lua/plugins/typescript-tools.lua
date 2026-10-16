@@ -14,6 +14,7 @@ return {
 		return {
 			on_attach = lsp_on_attach.on_attach,
 			capabilities = lsp_on_attach.capabilities(),
+			filetypes = { "javascript", "javascriptreact", "typescript", "typescriptreact" },
 			settings = {
 				-- Auto-imports on completion (the key feature for React/RN)
 				-- This happens via additionalTextEdits that cmp-nvim-lsp applies

@@ -77,7 +77,6 @@ return {
 				"dockerfile",
 				"gitignore",
 				"astro",
-				"java",
 				"rust",
 				"sql",
 				"prisma",

@@ -102,6 +102,8 @@
       "cursorHideTimeout": 0
     }
   },
+  "launcherLogoMode": "custom",
+  "launcherLogoCustomPath": "/home/clint_okumu/.config/DankMaterialShell/assets/fedora-purple.svg",
   "fontFamily": "JetBrainsMono Nerd Font Mono",
   "monoFontFamily": "JetBrainsMono Nerd Font Mono",
   "fontWeight": 700,
@@ -125,6 +127,10 @@
       "showOnLastDisplay": true,
       "leftWidgets": [
         {
+          "id": "launcherButton",
+          "enabled": true
+        },
+        {
           "id": "workspaceSwitcher",
           "enabled": true
         },
@@ -144,10 +150,6 @@
         },
         {
           "id": "clock",
-          "enabled": true
-        },
-        {
-          "id": "dankPomodoroTimer",
           "enabled": true
         },
         {

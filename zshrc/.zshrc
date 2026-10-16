@@ -211,3 +211,6 @@ export PATH="$HOME/.npm-global/bin:$PATH"
 
 # Added by Antigravity CLI installer
 export PATH="/home/clint_okumu/.local/bin:$PATH"
+
+# Vite+ bin (https://viteplus.dev)
+. "/home/clint_okumu/.config/vite-plus/env"
