@@ -123,11 +123,6 @@ window-rule {
     open-floating true
 }
 
-window-rule {
-    match app-id=r#"(firefox|org\.mozilla\.firefox)$"#
-    open-on-workspace "b"
-    open-maximized true
-}
 
 // Kitty: rounded corners + blur
 window-rule {

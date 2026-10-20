@@ -263,5 +263,6 @@
       "trigger": "qrg"
     }
   },
+  "clipboardUseOverlayLayer": true,
   "configVersion": 18
 }
