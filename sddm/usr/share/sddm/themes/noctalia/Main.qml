@@ -16,6 +16,11 @@ Rectangle {
     readonly property real scaleFactor: Math.max(0.65, Math.min(width / 1920, height / 1080))
 
     // -------------------------------------------------------------------------
+    // Ergonomics & Handedness
+    // -------------------------------------------------------------------------
+    property bool leftHanded: config.leftHanded === "true" || config.leftHanded === true
+
+    // -------------------------------------------------------------------------
     // Theme Constants (Rose Pine / Catppuccin Mocha)
     // -------------------------------------------------------------------------
     readonly property color mPrimary: config.mPrimary || "#c7a1d8"
@@ -281,11 +286,52 @@ Rectangle {
 
                     Behavior on border.color { ColorAnimation { duration: 150 } }
 
-                    // Lock Icon on Left
+                    // Focus background click
+                    MouseArea {
+                        anchors.fill: parent
+                        cursorShape: Qt.IBeamCursor
+                        onClicked: passwordBox.forceActiveFocus()
+                    }
+
+                    // Circular Submit Button
+                    Rectangle {
+                        id: submitBtn
+                        anchors.left: root.leftHanded ? parent.left : undefined
+                        anchors.right: root.leftHanded ? undefined : parent.right
+                        anchors.leftMargin: root.leftHanded ? 6 * scaleFactor : 0
+                        anchors.rightMargin: root.leftHanded ? 0 : 6 * scaleFactor
+                        anchors.verticalCenter: parent.verticalCenter
+                        width: 40 * scaleFactor
+                        height: 40 * scaleFactor
+                        radius: width / 2
+                        color: submitArea.pressed ? Qt.darker(root.mPrimary, 1.25) : (submitArea.containsMouse ? Qt.lighter(root.mPrimary, 1.1) : root.mPrimary)
+
+                        Behavior on color { ColorAnimation { duration: 150 } }
+
+                        Text {
+                            anchors.centerIn: parent
+                            text: root.leftHanded ? "↵" : "→"
+                            font.pixelSize: 20 * scaleFactor
+                            font.bold: true
+                            color: root.mOnPrimary
+                        }
+
+                        MouseArea {
+                            id: submitArea
+                            anchors.fill: parent
+                            hoverEnabled: true
+                            cursorShape: Qt.PointingHandCursor
+                            onClicked: root.attemptLogin()
+                        }
+                    }
+
+                    // Lock Icon
                     Text {
                         id: lockIcon
-                        anchors.left: parent.left
-                        anchors.leftMargin: 16 * scaleFactor
+                        anchors.left: root.leftHanded ? undefined : parent.left
+                        anchors.right: root.leftHanded ? parent.right : undefined
+                        anchors.leftMargin: root.leftHanded ? 0 : 16 * scaleFactor
+                        anchors.rightMargin: root.leftHanded ? 16 * scaleFactor : 0
                         anchors.verticalCenter: parent.verticalCenter
                         text: ""
                         font.family: "Noto Sans"
@@ -293,80 +339,31 @@ Rectangle {
                         color: root.mOnSurfaceVariant
                     }
 
-                    // Password Visual Layer (Geometric PixelDots)
+                    // Password Visual Layer (Circles)
                     Item {
                         id: dotContainer
-                        anchors.left: lockIcon.right
-                        anchors.right: submitBtn.left
+                        anchors.left: root.leftHanded ? submitBtn.right : lockIcon.right
+                        anchors.right: root.leftHanded ? lockIcon.left : submitBtn.left
                         anchors.top: parent.top
                         anchors.bottom: parent.bottom
-                        anchors.leftMargin: 12 * scaleFactor
-                        anchors.rightMargin: 6 * scaleFactor
+                        anchors.leftMargin: (root.leftHanded ? 10 : 12) * scaleFactor
+                        anchors.rightMargin: (root.leftHanded ? 12 : 6) * scaleFactor
                         clip: true
 
                         Row {
                             anchors.verticalCenter: parent.verticalCenter
-                            spacing: 10 * scaleFactor
+                            spacing: 8 * scaleFactor
 
                             Repeater {
                                 model: passwordBox.text.length
 
-                                delegate: Item {
-                                    width: 16 * scaleFactor
-                                    height: 16 * scaleFactor
-
-                                    property int shapeType: index % 8
-
-                                    Canvas {
-                                        anchors.centerIn: parent
-                                        width: 16 * scaleFactor
-                                        height: 16 * scaleFactor
-
-                                        onPaint: {
-                                            var ctx = getContext("2d");
-                                            ctx.reset();
-                                            ctx.fillStyle = root.mPrimary;
-
-                                            var cx = width / 2;
-                                            var cy = height / 2;
-                                            var baseSize = width * 0.85;
-
-                                            ctx.beginPath();
-                                            if (shapeType === 0) {
-                                                ctx.arc(cx, cy, baseSize / 2, 0, Math.PI * 2);
-                                            } else if (shapeType === 1) {
-                                                var half = baseSize / 2;
-                                                ctx.moveTo(cx, cy - half);
-                                                ctx.lineTo(cx + half, cy);
-                                                ctx.lineTo(cx, cy + half);
-                                                ctx.lineTo(cx - half, cy);
-                                                ctx.closePath();
-                                            } else if (shapeType === 2) {
-                                                var tHeight = (Math.sqrt(3)/2) * baseSize;
-                                                var yOff = tHeight / 6;
-                                                ctx.moveTo(cx, cy - (tHeight/2) - yOff);
-                                                ctx.lineTo(cx + (baseSize/2), cy + (tHeight/2) - yOff);
-                                                ctx.lineTo(cx - (baseSize/2), cy + (tHeight/2) - yOff);
-                                                ctx.closePath();
-                                            } else if (shapeType === 3) {
-                                                var offset = baseSize / 2;
-                                                var rad = baseSize * 0.35;
-                                                ctx.moveTo(cx - offset + rad, cy - offset);
-                                                ctx.lineTo(cx + offset - rad, cy - offset);
-                                                ctx.quadraticCurveTo(cx + offset, cy - offset, cx + offset, cy - offset + rad);
-                                                ctx.lineTo(cx + offset, cy + offset - rad);
-                                                ctx.quadraticCurveTo(cx + offset, cy + offset, cx + offset - rad, cy + offset);
-                                                ctx.lineTo(cx - offset + rad, cy + offset);
-                                                ctx.quadraticCurveTo(cx - offset, cy + offset, cx - offset, cy + offset - rad);
-                                                ctx.lineTo(cx - offset, cy - offset + rad);
-                                                ctx.quadraticCurveTo(cx - offset, cy - offset, cx - offset + rad, cy - offset);
-                                                ctx.closePath();
-                                            } else {
-                                                ctx.arc(cx, cy, baseSize / 2.2, 0, Math.PI * 2);
-                                            }
-                                            ctx.fill();
-                                        }
-                                    }
+                                delegate: Rectangle {
+                                    width: 10 * scaleFactor
+                                    height: 10 * scaleFactor
+                                    radius: width / 2
+                                    color: root.mPrimary
+                                    antialiasing: true
+                                    anchors.verticalCenter: parent.verticalCenter
                                 }
                             }
                         }
@@ -375,12 +372,12 @@ Rectangle {
                     // Actual Password Input
                     TextInput {
                         id: passwordBox
-                        anchors.left: lockIcon.right
-                        anchors.right: submitBtn.left
+                        anchors.left: root.leftHanded ? submitBtn.right : lockIcon.right
+                        anchors.right: root.leftHanded ? lockIcon.left : submitBtn.left
                         anchors.top: parent.top
                         anchors.bottom: parent.bottom
-                        anchors.leftMargin: 12 * scaleFactor
-                        anchors.rightMargin: 6 * scaleFactor
+                        anchors.leftMargin: (root.leftHanded ? 10 : 12) * scaleFactor
+                        anchors.rightMargin: (root.leftHanded ? 12 : 6) * scaleFactor
                         verticalAlignment: Text.AlignVCenter
                         text: ""
                         echoMode: TextInput.Password
@@ -399,44 +396,16 @@ Rectangle {
 
                     // Placeholder Text
                     Text {
-                        anchors.left: lockIcon.right
-                        anchors.leftMargin: 12 * scaleFactor
+                        anchors.left: root.leftHanded ? submitBtn.right : lockIcon.right
+                        anchors.right: root.leftHanded ? lockIcon.left : submitBtn.left
+                        anchors.leftMargin: (root.leftHanded ? 10 : 12) * scaleFactor
+                        anchors.rightMargin: (root.leftHanded ? 12 : 6) * scaleFactor
                         anchors.verticalCenter: parent.verticalCenter
                         text: "Password..."
                         font.family: "Noto Sans"
                         font.pixelSize: 15 * scaleFactor
                         color: Qt.rgba(root.mOnSurfaceVariant.r, root.mOnSurfaceVariant.g, root.mOnSurfaceVariant.b, 0.6)
                         visible: passwordBox.text.length === 0
-                    }
-
-                    // Circular Submit Arrow Button
-                    Rectangle {
-                        id: submitBtn
-                        anchors.right: parent.right
-                        anchors.rightMargin: 6 * scaleFactor
-                        anchors.verticalCenter: parent.verticalCenter
-                        width: 40 * scaleFactor
-                        height: 40 * scaleFactor
-                        radius: width / 2
-                        color: submitArea.pressed ? Qt.darker(root.mPrimary, 1.25) : (submitArea.containsMouse ? Qt.lighter(root.mPrimary, 1.1) : root.mPrimary)
-
-                        Behavior on color { ColorAnimation { duration: 150 } }
-
-                        Text {
-                            anchors.centerIn: parent
-                            text: "→"
-                            font.pixelSize: 20 * scaleFactor
-                            font.bold: true
-                            color: root.mOnPrimary
-                        }
-
-                        MouseArea {
-                            id: submitArea
-                            anchors.fill: parent
-                            hoverEnabled: true
-                            cursorShape: Qt.PointingHandCursor
-                            onClicked: root.attemptLogin()
-                        }
                     }
                 }
 
@@ -459,10 +428,11 @@ Rectangle {
                     color: Qt.rgba(root.mOutline.r, root.mOutline.g, root.mOutline.b, 0.35)
                 }
 
-                // --- Controls Row: Session Picker & Power Controls ---
+                // --- Controls Row: Session Picker, Left-Handed Toggle & Power Controls ---
                 RowLayout {
                     width: parent.width
                     spacing: 8 * scaleFactor
+                    layoutDirection: root.leftHanded ? Qt.RightToLeft : Qt.LeftToRight
 
                     // Session Pill ComboBox
                     Controls.ComboBox {
@@ -533,6 +503,42 @@ Rectangle {
                             background: Rectangle {
                                 color: highlighted ? root.mSurfaceVariant : "transparent"
                                 radius: 8 * scaleFactor
+                            }
+                        }
+                    }
+
+                    // Left-Handed Mode Toggle Button
+                    Rectangle {
+                        id: handToggleBtn
+                        Layout.preferredWidth: 34 * scaleFactor
+                        Layout.preferredHeight: 34 * scaleFactor
+                        radius: width / 2
+                        color: root.leftHanded ? root.mPrimary : (handMouse.containsMouse ? root.mSurfaceVariant : Qt.rgba(root.mSurfaceVariant.r, root.mSurfaceVariant.g, root.mSurfaceVariant.b, 0.4))
+                        border.color: root.leftHanded ? root.mPrimary : (handMouse.containsMouse ? root.mPrimary : Qt.rgba(root.mOutline.r, root.mOutline.g, root.mOutline.b, 0.3))
+                        border.width: 1
+
+                        Behavior on color { ColorAnimation { duration: 150 } }
+
+                        Text {
+                            anchors.centerIn: parent
+                            text: root.leftHanded ? "☜" : "☞"
+                            font.family: "Noto Sans"
+                            font.pixelSize: 16 * scaleFactor
+                            color: root.leftHanded ? root.mOnPrimary : (handMouse.containsMouse ? root.mPrimary : root.mOnSurfaceVariant)
+                        }
+
+                        Controls.ToolTip.visible: handMouse.containsMouse
+                        Controls.ToolTip.text: root.leftHanded ? "Left-Handed Mode (Active)" : "Right-Handed Mode"
+                        Controls.ToolTip.delay: 300
+
+                        MouseArea {
+                            id: handMouse
+                            anchors.fill: parent
+                            hoverEnabled: true
+                            cursorShape: Qt.PointingHandCursor
+                            onClicked: {
+                                root.leftHanded = !root.leftHanded;
+                                passwordBox.forceActiveFocus();
                             }
                         }
                     }
