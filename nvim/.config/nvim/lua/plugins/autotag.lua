@@ -15,6 +15,8 @@ return {
 				"tsx",
 				"jsx",
 				"astro",
+				"php",
+				"blade",
 			},
 		})
 	end,

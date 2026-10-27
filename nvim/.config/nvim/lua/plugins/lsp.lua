@@ -157,6 +157,7 @@ return {
                 filetypes = {
                     "html", "css", "scss", "javascript", "javascriptreact",
                     "typescript", "typescriptreact", "astro", "svelte", "vue",
+                    "php", "blade",
                 },
             })
 

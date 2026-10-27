@@ -22,7 +22,8 @@ return {
 				markdown = { "oxfmt", "prettierd", "prettier", stop_after_first = true },
 				lua = { "stylua" },
 				go = { "goimports", "gofumpt" },
-				php = { "php_cs_fixer" },
+				php = { "pint", "php_cs_fixer", stop_after_first = true },
+				blade = { "blade-formatter", stop_after_first = true },
 				python = function(bufnr)
 					if conform.get_formatter_info("ruff_format", bufnr).available then
 						return { "ruff_format" }
@@ -114,9 +115,6 @@ return {
 				},
 				black = { prepend_args = { "--fast" } },
 				php_cs_fixer = {
-					command = "php-cs-fixer",
-					args = { "fix", "--quiet", "$FILENAME" },
-					stdin = false,
 					env = {
 						PHP_CS_FIXER_IGNORE_ENV = "1",
 					},

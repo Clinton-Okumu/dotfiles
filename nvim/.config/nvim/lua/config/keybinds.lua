@@ -30,7 +30,10 @@ vim.keymap.set("n", "<leader>j", "<cmd>lprev<CR>zz")
 vim.keymap.set("n", "<leader>dg", "<cmd>DogeGenerate<cr>")
 
 -- lint / format php files for LC
-vim.keymap.set("n", "<leader>cc", "<cmd>!php-cs-fixer fix % --using-cache=no<cr>")
+vim.keymap.set("n", "<leader>cc", function()
+	local cmd = vim.fn.executable("./vendor/bin/php-cs-fixer") == 1 and "./vendor/bin/php-cs-fixer" or "php-cs-fixer"
+	vim.cmd("!" .. cmd .. " fix % --using-cache=no")
+end, { desc = "Fix PHP formatting (php-cs-fixer)" })
 
 -- Replace all instances of whatever is under cursor (on line)
 -- Note: <leader>sw used so <leader>s (Flash jump) remains instantaneous

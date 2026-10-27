@@ -59,6 +59,8 @@ return {
 				"typescript",
 				"tsx",
 				"php",
+				"php_only",
+				"blade",
 				"yaml",
 				"html",
 				"css",
