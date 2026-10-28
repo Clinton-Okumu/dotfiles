@@ -26,9 +26,6 @@ vim.keymap.set("n", "Q", "<nop>")
 vim.keymap.set("n", "<leader>k", "<cmd>lnext<CR>zz")
 vim.keymap.set("n", "<leader>j", "<cmd>lprev<CR>zz")
 
--- docblocks generator
-vim.keymap.set("n", "<leader>dg", "<cmd>DogeGenerate<cr>")
-
 -- lint / format php files for LC
 vim.keymap.set("n", "<leader>cc", function()
 	local cmd = vim.fn.executable("./vendor/bin/php-cs-fixer") == 1 and "./vendor/bin/php-cs-fixer" or "php-cs-fixer"
@@ -60,8 +57,6 @@ vim.keymap.set("n", "<leader>rc", function()
 	end
 	dofile(vim.env.MYVIMRC)
 end, { desc = "Reload config" })
-
-vim.keymap.set("n", "<leader>u", vim.cmd.UndotreeToggle)
 
 -- source current file (handles both Lua and Vimscript)
 vim.keymap.set("n", "<leader><leader>", function()

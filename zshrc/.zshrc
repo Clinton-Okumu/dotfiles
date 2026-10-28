@@ -1,4 +1,3 @@
-
 # ========================
 # Prompt
 # ========================
@@ -15,18 +14,36 @@ setopt inc_append_history
 # ========================
 # Zsh completion system
 # ========================
+# Include custom function & completion directories
+[[ -d ~/.zfunc ]] && fpath=(~/.zfunc $fpath)
+
 autoload -Uz compinit
-compinit
-# Fix insecure directory warnings if they appear
-# compaudit | xargs chmod g-w,o-w
+# Cache compinit: check once per day instead of re-scanning all completion directories
+ZCOMPDUMP="${ZDOTDIR:-$HOME}/.zcompdump"
+if [[ -s "$ZCOMPDUMP" && $(date +"%j") == $(stat -c "%y" "$ZCOMPDUMP" 2>/dev/null | date +"%j") ]]; then
+    compinit -C -d "$ZCOMPDUMP"
+else
+    compinit -d "$ZCOMPDUMP"
+fi
 
 # ========================
 # PATH setup
 # ========================
-export GOPATH=$HOME/go
-export GOBIN=$GOPATH/bin
-export PATH=$PATH:/usr/local/go/bin:$GOBIN
-export PATH="$HOME/.local/bin:$HOME/.cargo/bin:$PATH:/home/clint_okumu/.opencode/bin"
+export GOPATH="$HOME/go"
+export GOBIN="$GOPATH/bin"
+
+# Zsh automatically keeps PATH deduplicated with typeset -U
+typeset -U path PATH
+path=(
+    "$HOME/.local/bin"
+    "$HOME/.cargo/bin"
+    "$HOME/.npm-global/bin"
+    "$HOME/.opencode/bin"
+    "$GOBIN"
+    /usr/local/go/bin
+    $path
+)
+export PATH
 
 # ========================
 # Editor & Terminal
@@ -51,6 +68,7 @@ fi
 # ========================
 if command -v zoxide >/dev/null 2>&1; then
     eval "$(zoxide init zsh)"
+    alias cd="z"
 fi
 
 # ========================
@@ -64,7 +82,20 @@ export NVM_DIR="$HOME/.nvm"
 # Thefuck
 # ========================
 if command -v thefuck >/dev/null 2>&1; then
-    eval $(thefuck --alias)
+    fuck () {
+        TF_PYTHONIOENCODING=$PYTHONIOENCODING
+        export TF_SHELL=zsh
+        export TF_ALIAS=fuck
+        TF_SHELL_ALIASES=$(alias)
+        export TF_SHELL_ALIASES
+        TF_HISTORY="$(fc -ln -10)"
+        export TF_HISTORY
+        export PYTHONIOENCODING=utf-8
+        TF_CMD=$(thefuck THEFUCK_ARGUMENT_PLACEHOLDER "$@") && eval "$TF_CMD"
+        unset TF_HISTORY
+        export PYTHONIOENCODING=$TF_PYTHONIOENCODING
+        test -n "$TF_CMD" && print -s "$TF_CMD"
+    }
 fi
 
 # ========================
@@ -97,14 +128,6 @@ alias c="clear"
 alias oc="opencode"
 alias update="sudo dnf upgrade && flatpak update -y"
 alias agy-auto="agy --dangerously-skip-permissions"
-
-# ========================
-# zoxide
-# ========================
-if command -v zoxide >/dev/null 2>&1; then
-    eval "$(zoxide init zsh)"
-    alias cd="z"
-fi
 
 # ========================
 # TMUX helper
@@ -156,17 +179,19 @@ y() {
 }
 
 # ========================
-# Misc
+# Misc & Terminal
 # ========================
-export TERM=xterm-256color
+# Preserve xterm-kitty for full graphics and key protocol support; fallback elsewhere
+if [[ "$TERM" != "xterm-kitty" ]]; then
+    export TERM=xterm-256color
+fi
 export PGHOST="/var/run/postgresql"
-export PATH=$PATH:/home/clint_okumu/.opencode/bin
 
 # Zsh autosuggestions
-source ~/.zsh/zsh-autosuggestions/zsh-autosuggestions.zsh
-
-# Optional: change suggestion color
-ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=8'
+if [ -f ~/.zsh/zsh-autosuggestions/zsh-autosuggestions.zsh ]; then
+    source ~/.zsh/zsh-autosuggestions/zsh-autosuggestions.zsh
+    ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=8'
+fi
 
 # Cursor shape: steady bar / caret
 if [[ -t 1 ]]; then
@@ -178,39 +203,32 @@ if [[ -t 1 ]]; then
     add-zsh-hook precmd _set_cursor_caret
 fi
 
-# binding
+# Key bindings
 bindkey '^P' up-history
 bindkey '^N' down-history
 
-#THIS MUST BE AT THE END OF THE FILE FOR SDKMAN TO WORK!!!
+# THIS MUST BE AT THE END OF THE FILE FOR SDKMAN TO WORK!!!
 export SDKMAN_DIR="$HOME/.sdkman"
 [[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"
 
-# Force zsh to load my real config even if ZDOTDIR is hijacked
+# Force zsh to load real config even if ZDOTDIR is hijacked
 if [[ -n "$ZDOTDIR" && "$ZDOTDIR" != "$HOME" ]]; then
   export ZDOTDIR="$HOME"
   source "$HOME/.zshrc"
 fi
 
 # pnpm
-export PNPM_HOME="/home/clint_okumu/.local/share/pnpm"
+export PNPM_HOME="$HOME/.local/share/pnpm"
 case ":$PATH:" in
   *":$PNPM_HOME:"*) ;;
   *) export PATH="$PNPM_HOME:$PATH" ;;
 esac
 # pnpm end
 
-# Load Angular CLI autocompletion.
-source <(ng completion script)
-
 # chpwd hook
 chpwd() {
     ls
 }
-export PATH="$HOME/.npm-global/bin:$PATH"
-
-# Added by Antigravity CLI installer
-export PATH="/home/clint_okumu/.local/bin:$PATH"
 
 # Vite+ bin (https://viteplus.dev)
-. "/home/clint_okumu/.config/vite-plus/env"
+[ -f "$HOME/.config/vite-plus/env" ] && . "$HOME/.config/vite-plus/env"

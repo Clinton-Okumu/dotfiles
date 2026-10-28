@@ -31,7 +31,7 @@ return {
 				lsp = {
 					progress = { enabled = true }, -- LSP progress in floating UI
 					hover = { enabled = true }, -- Floating hover docs
-					signature = { enabled = true }, -- Floating signature help
+					signature = { enabled = false }, -- Handled by cmp-nvim-lsp-signature-help to prevent double popups
 				},
 				presets = {
 					bottom_search = false, -- Don't show search in cmdline

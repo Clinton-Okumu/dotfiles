@@ -1,4 +1,4 @@
-command_timeout = 3600
+command_timeout = 500
 
 "$schema" = 'https://starship.rs/config-schema.json'
 
@@ -16,7 +16,7 @@ $line_break\
 $character
 """
 
-right_format = """$all"""
+right_format = """$cmd_duration$nodejs$bun$deno$golang$rust$python$php$java$c$docker_context"""
 
 palette = "catppuccin_mocha"
 
@@ -129,7 +129,7 @@ disabled = true
 # disabled = true
 description = "Display symbol for remote Git server"
 command = """
-GIT_REMOTE=$(command git ls-remote --get-url 2> /dev/null)
+GIT_REMOTE=$(command git config --get remote.origin.url 2> /dev/null)
 if [[ "$GIT_REMOTE" =~ "github" ]]; then
     GIT_REMOTE_SYMBOL=" "
 elif [[ "$GIT_REMOTE" =~ "gitlab" ]]; then
@@ -205,14 +205,8 @@ format = '[ $symbol( $version) ]($style)'
 
 [custom.env]
 description = "Show .env activation status"
-command = """
-if [ -n "$CONDA_DEFAULT_ENV" ] || [ -n "$VIRTUAL_ENV" ]; then
-    echo "(.env)"
-else
-    echo ""
-fi
-"""
-when = true
+command = 'echo "(.env)"'
+when = 'test -n "$CONDA_DEFAULT_ENV" || test -n "$VIRTUAL_ENV"'
 format = '[$output]($style)'
 style = "fg:yellow"
 

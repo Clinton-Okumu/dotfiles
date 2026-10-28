@@ -1,2 +1,12 @@
-# npm / node
+# Dependencies
 node_modules/
+.pnpm-store/
+
+# Caches & temporary files
+*.cache
+*.log
+.php-cs-fixer.cache
+.DS_Store
+
+# DMS plugin repos
+dms/.config/DankMaterialShell/plugins/.repos/
