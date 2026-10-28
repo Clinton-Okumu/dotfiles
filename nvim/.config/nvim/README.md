@@ -147,19 +147,6 @@ This document provides a simple and organized overview of all the custom keybind
 
 ---
 
-### Codeium configs
-
-> Run `:Codeium Auth` once to authenticate your account.
-
-| Mode | Keybinding | Action            | Description                              |
-| ---- | ---------- | ----------------- | ---------------------------------------- |
-| `i`  | `<A-m>`    | Accept Suggestion | Inserts the current AI suggestion        |
-| `i`  | `<A-w>`    | Accept Word       | Accepts only the next word of suggestion |
-| `i`  | `<A-s>`    | Clear Suggestion  | Dismisses the current suggestion         |
-| `i`  | `<M-]>`    | Next Suggestion   | Cycles to the next suggestion            |
-| `i`  | `<M-[>`    | Prev Suggestion   | Cycles to the previous suggestion        |
-
-
 
 ## Opencode
 ## Keybindings
