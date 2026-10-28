@@ -1,5 +1,19 @@
 return {
 	"nvim-telescope/telescope.nvim",
+	cmd = "Telescope",
+	keys = {
+		{ "<leader>ff", desc = "Telescope find files" },
+		{ "<leader>fa", desc = "Telescope find all files (hidden & ignored)" },
+		{ "<leader>fG", desc = "Telescope git files" },
+		{ "<leader>fo", desc = "Telescope recent files" },
+		{ "<leader>fq", desc = "Telescope quickfix" },
+		{ "<leader>fh", desc = "Telescope help tags" },
+		{ "<leader>fb", desc = "Telescope buffers" },
+		{ "<leader>fg", desc = "Telescope live grep" },
+		{ "<leader>fc", desc = "Find current file name occurrences" },
+		{ "<leader>fs", desc = "Find current string" },
+		{ "<leader>fi", desc = "Find files in nvim config" },
+	},
 	dependencies = {
 		"nvim-lua/plenary.nvim",
 		{
@@ -62,7 +76,7 @@ return {
 
 		-- Find files in vim config
 		vim.keymap.set("n", "<leader>fi", function()
-			builtin.find_files({ cwd = "~/.config/nvim/", hidden = true })
+			builtin.find_files({ cwd = vim.fn.stdpath("config"), hidden = true })
 		end, { desc = "Find files in nvim config" })
 	end,
 }

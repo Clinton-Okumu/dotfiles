@@ -1,8 +1,8 @@
 -- KEYBINDS
 vim.g.mapleader = " "
 
-vim.keymap.set("v", "J", ":m '>+1<CR>gv=gv") -- Alt Up/Down in vscode
-vim.keymap.set("v", "K", ":m '<-2<CR>gv=gv")
+vim.keymap.set("x", "J", ":m '>+1<CR>gv=gv") -- Alt Up/Down in vscode
+vim.keymap.set("x", "K", ":m '<-2<CR>gv=gv")
 
 vim.keymap.set("n", "J", "mzJ`z") -- Remap joining lines
 vim.keymap.set("n", "<C-d>", "<C-d>zz") -- Keep cursor in place while moving down page
@@ -73,16 +73,16 @@ vim.keymap.set("n", "<leader><leader>", function()
 end, { desc = "Source current file" })
 
 -- Map Ctrl+S in normal mode to save
-vim.keymap.set("n", "<C-s>", ":w<CR>", { desc = "Save" })
+vim.keymap.set("n", "<C-s>", "<cmd>w<CR>", { desc = "Save" })
 
 -- Map Ctrl+S in insert mode to save (exits insert mode first)
-vim.keymap.set("i", "<C-s>", "<Esc>:w<CR>", { desc = "Save" })
+vim.keymap.set("i", "<C-s>", "<Esc><cmd>w<CR>", { desc = "Save" })
 
 -- Copy the contents of a whole file using ctrl+c in normal mode
-vim.keymap.set("n", "<C-c>", ":%y+<CR>", { desc = "Copy whole file" })
+vim.keymap.set("n", "<C-c>", "<cmd>%y+<CR>", { desc = "Copy whole file" })
 
 -- Delete contents of a whole file safely via <leader>da
-vim.keymap.set("n", "<leader>da", ":%d<CR>", { desc = "Delete whole file" })
+vim.keymap.set("n", "<leader>da", "<cmd>%d<CR>", { desc = "Delete whole file" })
 
 -- LSP restart
 vim.keymap.set("n", "<leader>lr", "<cmd>LspRestart<CR>", { desc = "Restart LSP" })

@@ -1,5 +1,17 @@
 return {
 	"stevearc/conform.nvim",
+	event = { "BufWritePre" },
+	cmd = { "ConformInfo" },
+	keys = {
+		{
+			"<leader>cf",
+			function()
+				require("conform").format({ lsp_format = "fallback", timeout_ms = 2000 })
+			end,
+			mode = { "n", "v" },
+			desc = "Format (Conform)",
+		},
+	},
 	config = function()
 		local conform = require("conform")
 		local util = require("conform.util")

@@ -4,9 +4,10 @@
 -- so this adds an init hook to plenary's existing config.
 
 return {
-	"nvim-lua/plenary.nvim",
-	name = "plenary",
-	init = function()
+	dir = vim.fn.stdpath("config"),
+	name = "react-native-tools",
+	ft = { "javascript", "javascriptreact", "typescript", "typescriptreact" },
+	config = function()
 		local rn = vim.keymap.set
 
 		-- Utility: find RN project root (package.json up the tree)

@@ -103,7 +103,7 @@ overview {
 
 // Idle & power management
 spawn-at-startup "hypridle"
-spawn-at-startup "bluetoothctl" "power" "off"
+spawn-sh-at-startup "rfkill block bluetooth; bluetoothctl power off"
 
 // -----------------------------
 // Animations

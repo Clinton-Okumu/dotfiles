@@ -33,8 +33,10 @@ set.cursorline = true
 -- 80th column
 set.colorcolumn = "80"
 
--- clipboard
-set.clipboard = "unnamedplus"
+-- clipboard (scheduled to defer external provider probe off the critical startup path)
+vim.schedule(function()
+	set.clipboard = "unnamedplus"
+end)
 
 -- backspace
 set.backspace = "indent,eol,start"
@@ -58,8 +60,8 @@ set.undofile = true
 -- incremental search
 set.incsearch = true
 
--- faster cursor hold
-set.updatetime = 50
+-- faster cursor hold without excessive wakeups (standard: 250-300ms)
+set.updatetime = 300
 
 -- filetype detection for astro
 vim.filetype.add({ extension = { astro = "astro" } })
@@ -72,9 +74,9 @@ set.showtabline = 0
 set.autoread = true
 
 -- periodically check for external changes; checktime stats all buffers so
--- throttle it to at most once per second (CursorHold fires on every updatetime)
+-- throttle it to at most once per second (CursorHold fires on updatetime)
 local last_checktime = 0
-vim.api.nvim_create_autocmd({ "FocusGained", "BufEnter", "CursorHold", "CursorHoldI" }, {
+vim.api.nvim_create_autocmd({ "FocusGained", "BufEnter", "CursorHold" }, {
 	pattern = "*",
 	callback = function()
 		local now = os.time()
