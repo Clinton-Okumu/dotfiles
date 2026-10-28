@@ -1,5 +1,6 @@
 return {
 	"Exafunction/codeium.nvim",
+	cmd = "Codeium",
 	event = "InsertEnter",
 	dependencies = {
 		"nvim-lua/plenary.nvim",
