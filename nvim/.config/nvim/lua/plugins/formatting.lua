@@ -49,7 +49,7 @@ return {
 				bash = { "shfmt" },
 				zsh = { "shfmt" },
 				sql = { "sqlfluff" },
-				["_"] = { "trim_whitespace" },
+				["*"] = { "trim_whitespace" },
 			},
 			-- Format on save for all supported languages
 			format_on_save = {
