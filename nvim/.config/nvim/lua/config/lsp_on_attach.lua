@@ -28,6 +28,10 @@ local function show_diagnostics()
 end
 
 function M.on_attach(client, bufnr)
+	-- Keep formatexpr empty so '=' and '==' use Treesitter/Vim indentation (indentexpr)
+	-- instead of LSP formatting, which fails when there are syntax errors.
+	vim.bo[bufnr].formatexpr = ""
+
 	local opts = { noremap = true, silent = true, buffer = bufnr }
 
 	local function source_action(only)
