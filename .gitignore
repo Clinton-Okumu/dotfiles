@@ -10,3 +10,7 @@ node_modules/
 
 # DMS plugin repos
 dms/.config/DankMaterialShell/plugins/.repos/
+
+# Local / secrets
+*.local
+.env*

@@ -82,7 +82,7 @@ export NVM_DIR="$HOME/.nvm"
 # Thefuck
 # ========================
 if command -v thefuck >/dev/null 2>&1; then
-    fuck () {
+    fuck() {
         TF_PYTHONIOENCODING=$PYTHONIOENCODING
         export TF_SHELL=zsh
         export TF_ALIAS=fuck
@@ -132,7 +132,7 @@ alias agy-auto="agy --dangerously-skip-permissions"
 # ========================
 # TMUX helper
 # ========================
-new_tmux () {
+new_tmux() {
     local session_dir session_name notification
     session_dir=$(zoxide query --list | fzf)
     session_name=$(basename "$session_dir")
@@ -160,11 +160,11 @@ new_tmux () {
 }
 
 # tmux shortcuts
-alias tn='tmux new -s'        # tmux new session
-alias ta='tmux attach -t'    # attach to session
-alias tl='tmux ls'           # list sessions
-alias tk='tmux kill-session -t'  # kill a session
-alias tks='tmux kill-server' # kill all sessions
+alias tn='tmux new -s'          # tmux new session
+alias ta='tmux attach -t'       # attach to session
+alias tl='tmux ls'              # list sessions
+alias tk='tmux kill-session -t' # kill a session
+alias tks='tmux kill-server'    # kill all sessions
 
 # ========================
 # Yazi helper
@@ -213,15 +213,15 @@ export SDKMAN_DIR="$HOME/.sdkman"
 
 # Force zsh to load real config even if ZDOTDIR is hijacked
 if [[ -n "$ZDOTDIR" && "$ZDOTDIR" != "$HOME" ]]; then
-  export ZDOTDIR="$HOME"
-  source "$HOME/.zshrc"
+    export ZDOTDIR="$HOME"
+    source "$HOME/.zshrc"
 fi
 
 # pnpm
 export PNPM_HOME="$HOME/.local/share/pnpm"
 case ":$PATH:" in
-  *":$PNPM_HOME:"*) ;;
-  *) export PATH="$PNPM_HOME:$PATH" ;;
+    *":$PNPM_HOME:"*) ;;
+    *) export PATH="$PNPM_HOME:$PATH" ;;
 esac
 # pnpm end
 
@@ -232,3 +232,6 @@ chpwd() {
 
 # Vite+ bin (https://viteplus.dev)
 [ -f "$HOME/.config/vite-plus/env" ] && . "$HOME/.config/vite-plus/env"
+
+# Local & private configurations (not committed to git)
+[ -f "$HOME/.zshrc.local" ] && source "$HOME/.zshrc.local"

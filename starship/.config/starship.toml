@@ -156,6 +156,7 @@ format =  '  on [$symbol$branch]($style)[](surface0)'
 format = ' [($all_status$ahead_behind )]($style)'
 
 [nodejs]
+disabled = true
 symbol = ""
 format = '[ $symbol( $version) ]($style)'
 

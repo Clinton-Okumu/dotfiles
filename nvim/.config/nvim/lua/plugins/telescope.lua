@@ -13,6 +13,8 @@ return {
 		{ "<leader>fc", desc = "Find current file name occurrences" },
 		{ "<leader>fs", desc = "Find current string" },
 		{ "<leader>fi", desc = "Find files in nvim config" },
+		{ "<leader>fk", desc = "Telescope search keymaps" },
+		{ "<leader>?", desc = "Telescope search keymaps" },
 	},
 	dependencies = {
 		"nvim-lua/plenary.nvim",
@@ -78,5 +80,9 @@ return {
 		vim.keymap.set("n", "<leader>fi", function()
 			builtin.find_files({ cwd = vim.fn.stdpath("config"), hidden = true })
 		end, { desc = "Find files in nvim config" })
+
+		-- Search all keybindings in a floating window prompt
+		vim.keymap.set("n", "<leader>fk", builtin.keymaps, { desc = "Search keymaps" })
+		vim.keymap.set("n", "<leader>?", builtin.keymaps, { desc = "Search keymaps" })
 	end,
 }

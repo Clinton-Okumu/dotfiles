@@ -60,6 +60,8 @@ This document provides a simple and organized overview of all the custom keybind
 | `n`  | `<leader>fs`    | Grep current string                                                                         |
 | `n`  | `<leader>fc`    | Grep instances of the current file name without the extension                               |
 | `n`  | `<leader>fi`    | Find files in Neovim configuration directory (`~/.config/nvim/`)                            |
+| `n`  | `<leader>fk`    | Search all keybindings in a floating window prompt                                          |
+| `n`  | `<leader>?`     | Search all keybindings in a floating window prompt                                          |
 
 ---
 
@@ -186,6 +188,47 @@ The integration is defined in `lua/config/pi.lua`.
 local config = {
     pi_cmd = "pi",   -- pi command path
 }
+```
+
+---
+
+## Which-Key (Floating Keybindings Helper)
+
+A floating popup guide that displays available keybindings interactively.
+
+| Mode | Key          | Action                                                                                      |
+|------|--------------|---------------------------------------------------------------------------------------------|
+| `n`  | `<leader>`   | Press `<leader>` and pause to reveal available keybindings in a floating window             |
+| `n`  | `<leader>wk` | Show buffer-local keymaps                                                                   |
+
+---
+
+## Codestral AI Autocompletion (minuet-ai.nvim)
+
+Inline code completion powered by Mistral's **Codestral** model using Fill-in-the-Middle (FIM).
+
+> **Manual Trigger Only**: Automatic suggestions while typing are disabled. Completions are requested on-demand only when triggered via keybinding.
+
+### Keybindings
+
+| Mode     | Keybinding   | Action                                                                                |
+|----------|--------------|---------------------------------------------------------------------------------------|
+| `i`      | `<A-i>`      | **Prompt Codestral AI suggestion** (generates inline ghost text)                      |
+| `n`      | `<leader>ai` | **Prompt Codestral AI suggestion** (enters insert mode & triggers prompt)             |
+| `i`      | `<A-y>`      | Accept entire suggestion                                                              |
+| `i`      | `<A-l>`      | Accept single line of suggestion                                                      |
+| `i`      | `<A-]>`      | Cycle to next suggestion (or trigger suggestion if none active)                       |
+| `i`      | `<A-[>`      | Cycle to previous suggestion                                                          |
+| `i`      | `<A-e>`      | Dismiss suggestion                                                                    |
+
+### Environment Variable Setup
+
+Add your API key to your shell configuration (`~/.zshrc` or `~/.bashrc`):
+
+```bash
+export CODESTRAL_API_KEY="your-api-key-here"
+# or
+export MISTRAL_API_KEY="your-api-key-here"
 ```
 
 ---
