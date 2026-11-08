@@ -124,6 +124,14 @@ window-rule {
 }
 
 
+// Always open on full mode (maximized column)
+window-rule {
+    match app-id=r#"^([hH]elium|helium-browser)$"#
+    match app-id=r#"^kitty$"#
+    match app-id=r#"^(com\.t3tools\.T3Code|[tT]3-?[cC]ode)$"#
+    open-maximized true
+}
+
 // Kitty: rounded corners + blur
 window-rule {
     match app-id=r#"^kitty$"#
