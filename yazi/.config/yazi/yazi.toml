@@ -1,4 +1,4 @@
-[manager]
+[mgr]
 show_hidden = true
 show_symlink = true
 
@@ -89,5 +89,5 @@ edit = [
 
 [open]
 rules = [
-	{ name = "*", mime = "*", use = "edit" },
+	{ url = "*", mime = "*", use = "edit" },
 ]

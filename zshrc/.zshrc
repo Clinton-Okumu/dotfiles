@@ -20,7 +20,7 @@ setopt inc_append_history
 autoload -Uz compinit
 # Cache compinit: check once per day instead of re-scanning all completion directories
 ZCOMPDUMP="${ZDOTDIR:-$HOME}/.zcompdump"
-if [[ -s "$ZCOMPDUMP" && $(date +"%j") == $(stat -c "%y" "$ZCOMPDUMP" 2>/dev/null | date +"%j") ]]; then
+if [[ -s "$ZCOMPDUMP" && $(date +"%j") == $(date -r "$ZCOMPDUMP" +"%j" 2>/dev/null) ]]; then
     compinit -C -d "$ZCOMPDUMP"
 else
     compinit -d "$ZCOMPDUMP"
@@ -135,6 +135,7 @@ alias agy-auto="agy --dangerously-skip-permissions"
 new_tmux() {
     local session_dir session_name notification
     session_dir=$(zoxide query --list | fzf)
+    [ -z "$session_dir" ] && return
     session_name=$(basename "$session_dir")
 
     if tmux has-session -t "$session_name" 2>/dev/null; then
@@ -181,8 +182,8 @@ y() {
 # ========================
 # Misc & Terminal
 # ========================
-# Preserve xterm-kitty for full graphics and key protocol support; fallback elsewhere
-if [[ "$TERM" != "xterm-kitty" ]]; then
+# Preserve xterm-kitty and tmux-256color; fallback elsewhere
+if [[ "$TERM" != "xterm-kitty" && "$TERM" != tmux* && -z "$TMUX" ]]; then
     export TERM=xterm-256color
 fi
 export PGHOST="/var/run/postgresql"
