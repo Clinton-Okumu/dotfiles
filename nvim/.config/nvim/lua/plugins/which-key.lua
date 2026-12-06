@@ -6,6 +6,9 @@ return {
 		win = {
 			border = "rounded",
 		},
+		spec = {
+			{ "<leader>R", group = "Rust / Crates" },
+		},
 	},
 	keys = {
 		{

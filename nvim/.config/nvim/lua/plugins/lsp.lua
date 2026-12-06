@@ -13,7 +13,7 @@
 -- Plugins for LSP and Mason
 return {
 	{
-		"williamboman/mason.nvim",
+		"mason-org/mason.nvim",
 		build = ":MasonUpdate",
 		config = function()
 			require("mason").setup({
@@ -24,7 +24,7 @@ return {
 		end,
 	},
 	{
-		"williamboman/mason-lspconfig.nvim",
+		"mason-org/mason-lspconfig.nvim",
 		config = function()
 			require("mason-lspconfig").setup({
 				ensure_installed = {
@@ -47,7 +47,7 @@ return {
 					"astro",
 				},
 				automatic_enable = {
-					exclude = { "ts_ls" },
+					exclude = { "ts_ls", "rust_analyzer" },
 				},
 			})
 		end,
@@ -212,23 +212,7 @@ return {
 				},
 			})
 
-			-- Rust Analyzer
-			vim.lsp.config("rust_analyzer", {
-				on_attach = on_attach,
-				capabilities = capabilities,
-				settings = {
-					["rust-analyzer"] = {
-						cargo = {
-							allFeatures = true,
-						},
-						checkOnSave = {
-							command = "clippy",
-						},
-					},
-				},
-			})
-
-			-- Other LSP servers (ts_ls handled by typescript-tools.nvim)
+			-- Other LSP servers (ts_ls handled by typescript-tools.nvim, rust_analyzer handled by rustaceanvim)
 			local servers = {
 				"eslint",
 				"oxlint",
@@ -249,13 +233,12 @@ return {
 				})
 			end
 
-			-- Enable configured LSP servers (ts_ls is handled exclusively by typescript-tools.nvim)
+			-- Enable configured LSP servers (ts_ls handled by typescript-tools.nvim, rust_analyzer handled by rustaceanvim)
 			vim.lsp.enable({
 				"lua_ls",
 				"gopls",
 				"pyright",
 				"ruff",
-				"rust_analyzer",
 				"intelephense",
 				"tailwindcss",
 				"eslint",

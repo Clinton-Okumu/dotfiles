@@ -97,7 +97,15 @@ function M.on_attach(client, bufnr)
 end
 
 function M.capabilities()
-	return require("cmp_nvim_lsp").default_capabilities()
+	local capabilities = require("cmp_nvim_lsp").default_capabilities()
+	capabilities.workspace = capabilities.workspace or {}
+	-- Tell LSP servers (gopls, pyright, rust_analyzer, etc.) that Neovim
+	-- dynamically watches files so they automatically pick up newly created
+	-- or deleted files on disk without needing an LSP restart.
+	capabilities.workspace.didChangeWatchedFiles = {
+		dynamicRegistration = true,
+	}
+	return capabilities
 end
 
 return M

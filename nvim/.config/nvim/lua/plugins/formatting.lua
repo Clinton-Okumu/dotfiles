@@ -58,8 +58,8 @@ return {
 			},
 			formatters = {
 				oxfmt = {
-					command = function(self, bufnr)
-						local local_oxfmt = util.from_node_modules("oxfmt")(self, bufnr)
+					command = function(self, ctx)
+						local local_oxfmt = util.from_node_modules("oxfmt")(self, ctx)
 						if vim.fn.executable(local_oxfmt) == 1 then
 							return local_oxfmt
 						end
@@ -74,7 +74,7 @@ return {
 					args = function(self, ctx)
 						local cmd = self.command
 						if type(cmd) == "function" then
-							cmd = cmd(self, ctx.bufnr)
+							cmd = cmd(self, ctx)
 						end
 						if cmd == "vp" or (type(cmd) == "string" and cmd:match("vp$")) then
 							return { "fmt", "--stdin-filepath", "$FILENAME" }

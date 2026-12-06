@@ -1,22 +1,12 @@
 return {
 	"windwp/nvim-ts-autotag",
-	event = "VeryLazy", -- or "InsertEnter" if you want lazy loading
+	event = "VeryLazy",
 	config = function()
 		require("nvim-ts-autotag").setup({
-			filetypes = {
-				"html",
-				"xml",
-				"javascript",
-				"typescript",
-				"javascriptreact",
-				"typescriptreact",
-				"svelte",
-				"vue",
-				"tsx",
-				"jsx",
-				"astro",
-				"php",
-				"blade",
+			opts = {
+				enable_close = true,
+				enable_rename = true,
+				enable_close_on_slash = false,
 			},
 		})
 	end,
