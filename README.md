@@ -19,6 +19,7 @@ Personal dotfiles for a customized, productive development setup on a Wayland-ba
 | `niri/`        | [Niri](https://github.com/YaLTeR/niri) scrollable tiling Wayland compositor configuration — DMS integration, keybindings, input, window rules and animations. See [`niri/README.md`](niri/README.md). |
 | `noctalia/`    | Noctalia color palette, shell settings, and wallpaper assets. |
 | `nvim/`        | [Neovim](https://neovim.io/) IDE setup — Neovim 0.12 APIs, lazy.nvim, LSP/Mason, Treesitter, formatting, Telescope, AI tooling and more. See [`nvim/.config/nvim/README.md`](nvim/.config/nvim/README.md). |
+| `opencode/`    | [OpenCode](https://opencode.ai/) CLI/TUI configuration — MCP servers, prompt/session settings with image previews, agent instructions, skills and status plugins. |
 | `pi/`          | Configuration, themes, `AGENTS.md`, and extensions for [pi](https://github.com/earendil-works/pi) AI coding agent (ephemeral project assets, plan/build modes, git helpers, Orca/Herdr status, Firecrawl search, usage/update commands). |
 | `scripts/`     | Utility scripts and udev rules — battery plugged handler + rule, and `tmux-sessionizer`. |
 | `sddm/`        | SDDM login manager configuration and the Noctalia theme (Rose Pine frosted-glass card, blur, left-handed layout), plus X11/KDE left-handed pointer settings. |

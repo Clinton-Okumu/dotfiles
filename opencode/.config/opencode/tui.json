@@ -1,0 +1,6 @@
+{
+  "plugin": [
+    "oh-my-opencode-slim",
+    "file:///home/clint_okumu/.config/opencode/plugins/orca-opencode-status-tui/tui.js"
+  ]
+}
