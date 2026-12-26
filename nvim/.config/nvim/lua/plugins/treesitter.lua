@@ -33,15 +33,21 @@ return {
 			"gomod",
 			"gowork",
 			"gosum",
+			"gotmpl",
 			"python",
 			"dockerfile",
 			"gitignore",
 			"astro",
+			"svelte",
+			"vue",
 			"rust",
 			"sql",
 			"prisma",
 			"toml",
 			"kdl",
+			"latex",
+			"typst",
+			"regex",
 		}
 
 		local installed = ts.get_installed("parsers")

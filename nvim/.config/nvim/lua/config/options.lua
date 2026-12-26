@@ -64,8 +64,25 @@ set.incsearch = true
 -- faster cursor hold without excessive wakeups (standard: 250-300ms)
 set.updatetime = 300
 
--- filetype detection for astro
-vim.filetype.add({ extension = { astro = "astro" } })
+-- Extra filetype detection
+vim.filetype.add({
+	extension = {
+		astro = "astro",
+		gotmpl = "gotmpl",
+	},
+	pattern = {
+		-- YAML subfiletypes expected by nvim-lspconfig (yamlls)
+		[".*docker%-compose[^/]*%.ya?ml"] = "yaml.docker-compose",
+		["compose[^/]*%.ya?ml"] = "yaml.docker-compose",
+		[".*/compose[^/]*%.ya?ml"] = "yaml.docker-compose",
+		["%.gitlab%-ci%.ya?ml"] = "yaml.gitlab",
+		[".*/%.gitlab%-ci%.ya?ml"] = "yaml.gitlab",
+		["%.gitlab/.*%.ya?ml"] = "yaml.gitlab",
+		[".*/%.gitlab/.*%.ya?ml"] = "yaml.gitlab",
+		["values[-_.]?[^/]*%.ya?ml"] = "yaml.helm-values",
+		[".*/values[-_.]?[^/]*%.ya?ml"] = "yaml.helm-values",
+	},
+})
 
 -- statusline and tabline
 set.laststatus = 2
